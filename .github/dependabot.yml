@@ -22,6 +22,8 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      # init and analyze must share a version. Bumped apart, each PR fails the CodeQL job.
-      codeql:
-        patterns: ["github/codeql-action*"]
+      # One pull request for every action update. init and analyze must share a version, and a
+      # group of everything cannot split them: bumped apart, each PR fails the CodeQL job. It also
+      # stops six independent action bumps from each paying for a full matrix run.
+      actions:
+        patterns: ["*"]
