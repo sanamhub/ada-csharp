@@ -32,8 +32,8 @@ env:
 
 jobs:
   natives:
-    # One RID per platform the benchmark runs on. macos-13 is excluded: an Intel Mac figure is
-    # not worth the queue it costs.
+    # One RID per platform the benchmark runs on. The Intel macOS image is excluded: an Intel
+    # Mac figure is not worth the queue it costs.
     uses: ./.github/workflows/native.yml
     with:
       rids: >-
@@ -41,7 +41,7 @@ jobs:
          {"rid":"linux-arm64","os":"ubuntu-24.04-arm"},
          {"rid":"win-x64","os":"windows-2022"},
          {"rid":"win-arm64","os":"windows-2022"},
-         {"rid":"osx-arm64","os":"macos-14"}]
+         {"rid":"osx-arm64","os":"macos-15"}]
 
   run:
     name: bench (${{ matrix.rid }})
@@ -57,7 +57,7 @@ jobs:
           # Cross compiled on the x64 runner, so this is the only place the arm64 binary is
           # measured on the architecture it was built for.
           - { rid: win-arm64,   os: windows-11-arm,   arch: 'arm64, Windows, GitHub hosted' }
-          - { rid: osx-arm64,   os: macos-14,         arch: 'arm64, Apple Silicon, GitHub hosted' }
+          - { rid: osx-arm64,   os: macos-15,         arch: 'arm64, Apple Silicon, GitHub hosted' }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
