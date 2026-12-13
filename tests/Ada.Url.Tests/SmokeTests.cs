@@ -11,8 +11,8 @@ public class SmokeTests
     [Fact]
     public void PinnedVersion_MatchesTheTagWeBuild()
     {
-        // Has to stay in step with AdaUrlUpstreamTag in Directory.Build.props and with the
-        // --ada-tag default in .github/workflows/native.yml.
-        Assert.Equal("4.0.0", AdaLibrary.PinnedVersion);
+        // Has to stay in step with native/ADA_TAG, which is what the workflows and
+        // AdaUrlUpstreamTag in Directory.Build.props both read.
+        Assert.Equal("4.1.1", AdaLibrary.PinnedVersion);
     }
 }
