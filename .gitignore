@@ -19,7 +19,7 @@ coverage*.json
 BenchmarkDotNet.Artifacts/
 
 # Native build trees and binaries.
-# Natives are CI artifacts (see ADA_WRAPPER_PLAN.md section 2.6). Only CHECKSUMS.txt is tracked.
+# Natives are CI artifacts (ADR-0003). Only CHECKSUMS.txt is tracked.
 native/ada-src/
 native/build/
 *.dll

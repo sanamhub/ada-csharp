@@ -1,6 +1,6 @@
 <Project>
 
-  <!-- Shared settings for every project. See ADA_WRAPPER_PLAN.md §1.4. -->
+  <!-- Shared settings for every project. See ADR-0001 and ADR-0005. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
