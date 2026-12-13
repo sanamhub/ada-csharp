@@ -99,7 +99,6 @@ Ada.Url.AdaUrlHandle.HasPort.get -> bool
 Ada.Url.AdaUrlHandle.HasSearch.get -> bool
 Ada.Url.AdaUrlHandle.TryGetOrigin(System.Span<byte> destination, out int written) -> bool
 Ada.Url.AdaUrlHandle.TrySetHost(scoped System.ReadOnlySpan<byte> utf8) -> bool
-const Ada.Url.AdaLibrary.PinnedVersion = "4.0.0" -> string!
 const Ada.Url.AdaUrlComponents.Omitted = 4294967295 -> uint
 override Ada.Url.AdaSearchParams.ToString() -> string!
 override Ada.Url.AdaUrlComponents.Equals(object? obj) -> bool
@@ -114,6 +113,7 @@ static Ada.Url.AdaLibrary.GetNativeVersionComponents() -> (int Major, int Minor,
 static Ada.Url.AdaLibrary.MaxInputLength.get -> uint
 static Ada.Url.AdaLibrary.MaxInputLength.set -> void
 static Ada.Url.AdaLibrary.NativeVersion.get -> string!
+static Ada.Url.AdaLibrary.PinnedVersion.get -> string!
 static Ada.Url.AdaSearchParams.Parse(System.ReadOnlySpan<byte> utf8Query) -> Ada.Url.AdaSearchParams
 static Ada.Url.AdaUrl.CanParse(System.ReadOnlySpan<byte> utf8) -> bool
 static Ada.Url.AdaUrl.CanParse(System.ReadOnlySpan<byte> utf8, System.ReadOnlySpan<byte> baseUrl) -> bool

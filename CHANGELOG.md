@@ -7,9 +7,9 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.0.0] - 2026-12-13
 
-The first stable release. The public API is the one that shipped in 0.1.1, with no breaking
-change; SemVer applies from here. Package validation now compares every build against 0.1.1, so a
-member cannot be removed by accident.
+The first stable release. The public API is the one that shipped in 0.1.1, apart from
+`AdaLibrary.PinnedVersion` below. SemVer applies from here. Package validation now compares every
+build against 0.1.1, so a member cannot be removed by accident.
 
 ### Added
 
@@ -23,6 +23,11 @@ member cannot be removed by accident.
 
 ### Changed
 
+- `AdaLibrary.PinnedVersion` is a static property instead of a constant. A constant is copied into
+  the caller when it compiles, so an application kept reporting the version it was built against
+  after a package upgrade. Reading it compiles unchanged. Using it where C# requires a constant,
+  such as an attribute argument or a `case` label, no longer compiles. This is the only API change
+  from 0.1.1.
 - The macOS and Windows natives are rebuilt on current toolchains: `macos-15` replaces the retired
   `macos-14`, and MSVC moved from 19.44.35228 to 19.44.35230. Sources and the Ada tag did not
   change. `native/CHECKSUMS.txt` is refreshed under the rule in ADR-0012: a named toolchain
