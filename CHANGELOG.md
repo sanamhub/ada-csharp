@@ -5,6 +5,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The vendored web-platform-tests URL corpus moves from `13748c36` to `db49fbe8`, adding 122
+  cases, mostly IPv6 host parsing. The conformance suite passes on it unchanged. The
+  `System.Uri` comparison now covers 623 absolute URLs instead of 538 and finds 215 differences
+  instead of 186, so the README table and `docs/system-uri-differences.md` moved with it.
+
 ## [0.1.1] - 2026-09-23
 
 ### Added

@@ -59,19 +59,19 @@ type are in the [API reference](https://github.com/sanamhub/ada-csharp/wiki), wi
 ## Why not `System.Uri`
 
 `System.Uri` implements RFC 3986 and 3987 plus .NET specific behaviour. It is not WHATWG
-compliant, so it disagrees with browsers and with the Node, Go and Python parsers. Across 538
+compliant, so it disagrees with browsers and with the Node, Go and Python parsers. Across 623
 absolute URLs from the WHATWG test corpus:
 
 | | Count |
 | --- | ---: |
-| Same result | 352 |
-| Accepted by Ada, rejected by `System.Uri` | 64 |
-| **Rejected by Ada, accepted by `System.Uri`** | **32** |
-| Both parsed, different serialisation | 90 |
+| Same result | 408 |
+| Accepted by Ada, rejected by `System.Uri` | 75 |
+| **Rejected by Ada, accepted by `System.Uri`** | **42** |
+| Both parsed, different serialisation | 98 |
 
-The bold row matters for security. Each of those 32 is an input that browsers, Node, Go and Python
+The bold row matters for security. Each of those 42 is an input that browsers, Node, Go and Python
 all refuse and `System.Uri` accepts. Code that validates a URL with one parser and fetches it with
-another has a gap exactly there. All 186 differences are listed in
+another has a gap exactly there. All 215 differences are listed in
 [`docs/system-uri-differences.md`](https://github.com/sanamhub/ada-csharp/blob/main/docs/system-uri-differences.md),
 generated from the corpus by a test.
 
@@ -122,10 +122,10 @@ and arm64.
 
 | | Cases | Result |
 | --- | ---: | --- |
-| URLs that must parse | 607 | all pass |
-| URLs that must be **rejected** | 267 | all rejected |
-| Setter behaviour | 278 | all pass |
-| **Total** | **1,152** | **all pass** |
+| URLs that must parse | 682 | all pass |
+| URLs that must be **rejected** | 287 | all rejected |
+| Setter behaviour | 284 | all pass |
+| **Total** | **1,253** | **all pass** |
 
 ## Documentation
 
