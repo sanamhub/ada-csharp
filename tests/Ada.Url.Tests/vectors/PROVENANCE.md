@@ -7,20 +7,20 @@ These files come from [web-platform-tests](https://github.com/web-platform-tests
 | --- | --- |
 | Upstream | `web-platform-tests/wpt` |
 | Path | `url/resources/` |
-| Pinned commit | `13748c36fdf9dd77cd0b34dd6b244256b365ea60` |
-| Commit date | 2026-10-04 |
-| Retrieved | 2026-10-08 |
+| Pinned commit | `db49fbe837e09ba20962e232f6cd5c5085e5cde3` |
+| Commit date | 2026-12-09 |
+| Retrieved | 2026-12-13 |
 | Upstream license | See the wpt repository. The corpus is published for exactly this use. |
 
 ## Files
 
 | File | Size | Covers |
 | --- | --: | --- |
-| `urltestdata.json` | 230 KB | The main parse corpus. Input and base pairs with expected components, or an expected failure. |
-| `setters_tests.json` | 82 KB | Per setter behaviour, including which assignments are silently ignored. |
+| `urltestdata.json` | 252 KB | The main parse corpus. Input and base pairs with expected components, or an expected failure. |
+| `setters_tests.json` | 84 KB | Per setter behaviour, including which assignments are silently ignored. |
 | `IdnaTestV2.json` | 314 KB | UTS-46 and IDNA conformance. |
 | `toascii.json` | 9 KB | Legacy domain to ASCII cases. |
-| `percent-encoding.json` | 1 KB | Per component percent encode sets. |
+| `percent-encoding.json` | 1.2 KB | Per component percent encode sets. |
 
 ## Why these are vendored rather than fetched
 
