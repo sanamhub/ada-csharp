@@ -157,9 +157,15 @@ jobs:
       # cannot turn a regression into a mystery. This job is how we still find out it moved.
       - name: compare the vendored corpus against upstream
         id: drift
+        # gh api rather than curl: the unauthenticated endpoint is rate limited per IP, and the
+        # shared runner IPs are far past the limit. The response was a message object, the
+        # python one liner indexed it as a list, and the job died with KeyError: 0 without ever
+        # saying the corpus had moved.
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           pinned="$(grep -oE -m1 '[0-9a-f]{40}' tests/Ada.Url.Tests/vectors/PROVENANCE.md)"
-          latest="$(curl -sS 'https://api.github.com/repos/web-platform-tests/wpt/commits?path=url/resources&per_page=1' | python3 -c 'import json,sys; print(json.load(sys.stdin)[0]["sha"])')"
+          latest="$(gh api 'repos/web-platform-tests/wpt/commits?path=url/resources&per_page=1' --jq '.[0].sha')"
           echo "pinned=$pinned" >> "$GITHUB_OUTPUT"
           echo "latest=$latest" >> "$GITHUB_OUTPUT"
           if [ "$pinned" = "$latest" ]; then
