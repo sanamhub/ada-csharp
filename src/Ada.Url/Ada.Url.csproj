@@ -22,6 +22,11 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <!-- Fails the build when a member is removed or changed against the last published version.
+         Without a baseline a 1.0 package can break a 0.1.1 caller and nothing notices until a
+         consumer upgrades. -->
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>0.1.1</PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <ItemGroup>
