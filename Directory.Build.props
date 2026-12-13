@@ -35,7 +35,9 @@
     <Copyright>Copyright (c) Ada.Url contributors</Copyright>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/sanamhub/ada-csharp</RepositoryUrl>
-    <AdaUrlUpstreamTag>v4.0.0</AdaUrlUpstreamTag>
+    <!-- native/ADA_TAG is the only place the pinned upstream tag is written down. Workflows read
+         the same file, so a bump is one line rather than a search and replace. -->
+    <AdaUrlUpstreamTag>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)native/ADA_TAG').Trim())</AdaUrlUpstreamTag>
   </PropertyGroup>
 
 </Project>

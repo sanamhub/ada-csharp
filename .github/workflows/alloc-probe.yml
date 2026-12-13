@@ -11,14 +11,11 @@ on:
   workflow_dispatch:
     inputs:
       ada-tag:
-        description: ada release tag to probe
-        default: v4.0.0
+        description: 'ada release tag to probe. Empty means native/ADA_TAG.'
+        type: string
 
 permissions:
   contents: read
-
-env:
-  ADA_TAG: ${{ inputs.ada-tag || 'v4.0.0' }}
 
 jobs:
   probe:
@@ -32,6 +29,12 @@ jobs:
           - { os: ubuntu-24.04, label: linux-x64 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: resolve the ada tag
+        shell: bash
+        env:
+          REQUESTED: ${{ inputs.ada-tag }}
+        run: echo "ADA_TAG=${REQUESTED:-$(cat native/ADA_TAG)}" >> "$GITHUB_ENV"
 
       # The amalgamation, not the repository, because the probe needs one translation unit and
       # no build system. src/ada.cpp includes ada_c.cpp, so the release asset carries the C API.

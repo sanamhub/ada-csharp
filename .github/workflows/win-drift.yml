@@ -23,8 +23,7 @@ on:
   workflow_dispatch:
     inputs:
       ada-tag:
-        description: 'Ada release tag to build'
-        default: 'v4.0.0'
+        description: 'Ada release tag to build. Empty means native/ADA_TAG.'
         type: string
 
 permissions:
@@ -36,6 +35,13 @@ jobs:
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: resolve the ada tag
+        id: ada_tag
+        shell: bash
+        env:
+          REQUESTED: ${{ inputs.ada-tag }}
+        run: echo "tag=${REQUESTED:-$(cat native/ADA_TAG)}" >> "$GITHUB_OUTPUT"
 
       - name: record the toolchain below the version strings
         shell: pwsh
@@ -79,7 +85,7 @@ jobs:
           foreach ($rid in @('win-x64', 'win-arm64')) {
             foreach ($ipo in @('on', 'off')) {
               Remove-Item -Recurse -Force native/build, native/ada-src, artifacts/native -ErrorAction SilentlyContinue
-              ./native/build-windows.ps1 -AdaTag '${{ inputs.ada-tag }}' -Rid $rid -Ipo $ipo
+              ./native/build-windows.ps1 -AdaTag '${{ steps.ada_tag.outputs.tag }}' -Rid $rid -Ipo $ipo
               $dll = "artifacts/native/$rid/ada.dll"
               $sha = (Get-FileHash $dll -Algorithm SHA256).Hash.ToLower()
               $size = (Get-Item $dll).Length

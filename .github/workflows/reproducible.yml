@@ -35,6 +35,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: resolve the ada tag
+        id: ada_tag
+        shell: bash
+        run: echo "tag=$(cat native/ADA_TAG)" >> "$GITHUB_OUTPUT"
+
       - name: install build tools
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ninja-build clang lld llvm cmake
@@ -45,9 +50,9 @@ jobs:
         run: |
           set -euo pipefail
           case "${{ matrix.rid }}" in
-            win-*)     pwsh ./native/build-windows.ps1 -AdaTag v4.0.0 -Rid ${{ matrix.rid }} ;;
-            linux-x64) ./native/build-linux.sh --ada-tag v4.0.0 --rid linux-x64 ;;
-            linux-musl-*) ./native/build-musl.sh --ada-tag v4.0.0 --rid ${{ matrix.rid }} ;;
+            win-*)     pwsh ./native/build-windows.ps1 -AdaTag '${{ steps.ada_tag.outputs.tag }}' -Rid ${{ matrix.rid }} ;;
+            linux-x64) ./native/build-linux.sh --ada-tag '${{ steps.ada_tag.outputs.tag }}' --rid linux-x64 ;;
+            linux-musl-*) ./native/build-musl.sh --ada-tag '${{ steps.ada_tag.outputs.tag }}' --rid ${{ matrix.rid }} ;;
           esac
           mkdir -p /tmp/repro
           cp "artifacts/native/${{ matrix.rid }}/${{ matrix.lib }}" /tmp/repro/first
@@ -60,9 +65,9 @@ jobs:
           # the second build repeats the clone as well as the compile.
           rm -rf native/build native/ada-src artifacts/native
           case "${{ matrix.rid }}" in
-            win-*)     pwsh ./native/build-windows.ps1 -AdaTag v4.0.0 -Rid ${{ matrix.rid }} ;;
-            linux-x64) ./native/build-linux.sh --ada-tag v4.0.0 --rid linux-x64 ;;
-            linux-musl-*) ./native/build-musl.sh --ada-tag v4.0.0 --rid ${{ matrix.rid }} ;;
+            win-*)     pwsh ./native/build-windows.ps1 -AdaTag '${{ steps.ada_tag.outputs.tag }}' -Rid ${{ matrix.rid }} ;;
+            linux-x64) ./native/build-linux.sh --ada-tag '${{ steps.ada_tag.outputs.tag }}' --rid linux-x64 ;;
+            linux-musl-*) ./native/build-musl.sh --ada-tag '${{ steps.ada_tag.outputs.tag }}' --rid ${{ matrix.rid }} ;;
           esac
           cp "artifacts/native/${{ matrix.rid }}/${{ matrix.lib }}" /tmp/repro/second
 

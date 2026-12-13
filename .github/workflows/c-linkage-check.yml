@@ -22,8 +22,7 @@ on:
         default: 'ada-url/ada'
         type: string
       baseline-ref:
-        description: 'Ref in the baseline repository'
-        default: 'v4.0.0'
+        description: 'Ref in the baseline repository. Empty means native/ADA_TAG.'
         type: string
       candidate-repo:
         description: 'Repository carrying the fix'
@@ -46,6 +45,15 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-2022]
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: resolve the baseline ref
+        id: baseline
+        shell: bash
+        env:
+          REQUESTED: ${{ inputs.baseline-ref }}
+        run: echo "ref=${REQUESTED:-$(cat native/ADA_TAG)}" >> "$GITHUB_OUTPUT"
+
       - name: write the probe
         shell: bash
         run: |
@@ -65,11 +73,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git clone --depth 1 --branch '${{ inputs.baseline-ref }}' \
+          git clone --depth 1 --branch '${{ steps.baseline.outputs.ref }}' \
             "https://github.com/${{ inputs.baseline-repo }}.git" baseline
           git clone --depth 1 --branch '${{ inputs.candidate-ref }}' \
             "https://github.com/${{ inputs.candidate-repo }}.git" candidate
-          echo "baseline  ${{ inputs.baseline-repo }}@${{ inputs.baseline-ref }}  $(git -C baseline rev-parse --short HEAD)"
+          echo "baseline  ${{ inputs.baseline-repo }}@${{ steps.baseline.outputs.ref }}  $(git -C baseline rev-parse --short HEAD)"
           echo "candidate ${{ inputs.candidate-repo }}@${{ inputs.candidate-ref }}  $(git -C candidate rev-parse --short HEAD)"
           echo "--- the only difference that matters ---"
           diff -u baseline/include/ada_c.h candidate/include/ada_c.h || true
@@ -120,7 +128,7 @@ jobs:
           {
             echo "| ref | undefined symbol for \`ada_can_parse\` |"
             echo "| --- | --- |"
-            echo "| \`${{ inputs.baseline-repo }}@${{ inputs.baseline-ref }}\` | \`${base:-<none>}\` |"
+            echo "| \`${{ inputs.baseline-repo }}@${{ steps.baseline.outputs.ref }}\` | \`${base:-<none>}\` |"
             echo "| \`${{ inputs.candidate-repo }}@${{ inputs.candidate-ref }}\` | \`${cand:-<none>}\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 

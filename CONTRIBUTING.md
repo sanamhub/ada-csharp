@@ -21,12 +21,15 @@ Build the native library for your platform once. It goes to `artifacts/native/<r
 build and tests find it.
 
 ```bash
-./native/build-linux.sh --ada-tag v4.0.0 --rid linux-x64
-./native/build-macos.sh --ada-tag v4.0.0 --rid osx-arm64
-pwsh ./native/build-windows.ps1 -AdaTag v4.0.0 -Rid win-x64
+tag="$(cat native/ADA_TAG)"
+./native/build-linux.sh --ada-tag "$tag" --rid linux-x64
+./native/build-macos.sh --ada-tag "$tag" --rid osx-arm64
+pwsh ./native/build-windows.ps1 -AdaTag $tag -Rid win-x64
 ```
 
-The Ada tag must match `AdaUrlUpstreamTag` in [`Directory.Build.props`](Directory.Build.props).
+[`native/ADA_TAG`](native/ADA_TAG) is the only place the pinned tag is written down. The
+workflows and `AdaUrlUpstreamTag` in [`Directory.Build.props`](Directory.Build.props) read that
+file, so a bump is a one line change.
 
 Then:
 

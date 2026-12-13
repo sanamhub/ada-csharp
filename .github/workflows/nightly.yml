@@ -28,6 +28,11 @@ jobs:
         with:
           global-json-file: global.json
 
+      - name: resolve the ada tag
+        id: ada_tag
+        shell: bash
+        run: echo "tag=$(cat native/ADA_TAG)" >> "$GITHUB_OUTPUT"
+
       - name: install build tools
         # gcc is here for its shared libasan/libubsan, which clang -print-file-name resolves
         # and which the test step preloads. The build itself stays on clang.
@@ -37,7 +42,7 @@ jobs:
       # native leak gate. Our own code is platform independent, so a leak found here is a leak
       # everywhere, which is why there is no matching Windows or macOS lane.
       - name: build the native with address and undefined sanitizers
-        run: ./native/build-linux.sh --ada-tag v4.0.0 --rid linux-x64 --sanitize address,undefined
+        run: ./native/build-linux.sh --ada-tag '${{ steps.ada_tag.outputs.tag }}' --rid linux-x64 --sanitize address,undefined
 
       - name: run the conformance suite under the sanitizers
         env:
@@ -70,16 +75,21 @@ jobs:
         with:
           global-json-file: global.json
 
+      - name: resolve the ada tag
+        id: ada_tag
+        shell: bash
+        run: echo "tag=$(cat native/ADA_TAG)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache
         with:
           path: artifacts/native/linux-x64
-          key: native-v4.0.0-linux-x64-${{ hashFiles('native/build-linux.sh', 'native/build-macos.sh', 'native/build-musl.sh', 'native/build-windows.ps1', 'native/cmake/*.cmake') }}
+          key: native-${{ steps.ada_tag.outputs.tag }}-linux-x64-${{ hashFiles('native/build-linux.sh', 'native/build-macos.sh', 'native/build-musl.sh', 'native/build-windows.ps1', 'native/cmake/*.cmake') }}
       - name: build the native
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update && sudo apt-get install -y ninja-build clang lld llvm cmake
-          ./native/build-linux.sh --ada-tag v4.0.0 --rid linux-x64
+          ./native/build-linux.sh --ada-tag '${{ steps.ada_tag.outputs.tag }}' --rid linux-x64
 
       # The plan originally paired this with ADA_DIAGNOSTICS handle counters. Those need an #if,
       # which ADR-0001 forbids and CI enforces, so they were dropped rather than granted an
@@ -107,16 +117,21 @@ jobs:
         with:
           global-json-file: global.json
 
+      - name: resolve the ada tag
+        id: ada_tag
+        shell: bash
+        run: echo "tag=$(cat native/ADA_TAG)" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache
         with:
           path: artifacts/native/osx-x64
-          key: native-v4.0.0-osx-x64-${{ hashFiles('native/build-linux.sh', 'native/build-macos.sh', 'native/build-musl.sh', 'native/build-windows.ps1', 'native/cmake/*.cmake') }}
+          key: native-${{ steps.ada_tag.outputs.tag }}-osx-x64-${{ hashFiles('native/build-linux.sh', 'native/build-macos.sh', 'native/build-musl.sh', 'native/build-windows.ps1', 'native/cmake/*.cmake') }}
       - name: build the native
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           brew list ninja >/dev/null 2>&1 || brew install ninja
-          ./native/build-macos.sh --ada-tag v4.0.0 --rid osx-x64
+          ./native/build-macos.sh --ada-tag '${{ steps.ada_tag.outputs.tag }}' --rid osx-x64
 
       # Rosetta would run the x64 binary on an Apple Silicon host and pass the test without an
       # Intel machine ever being involved. Fail if the label resolves to arm64 instead.
