@@ -32,7 +32,7 @@
 
 The first two are checked by the `preflight` job before anything is built, so getting one wrong
 costs seconds rather than a whole release. The manifest is checked against the natives this run
-built, in `verify`, before the package is consumed.
+built, in the `checksums` job, before the approval gate.
 
 ## Releasing
 
@@ -48,7 +48,8 @@ That triggers `release.yml`:
 | `preflight` | Checks the tag, the project version and the changelog agree. Seconds. |
 | `natives` | Builds all eight native libraries from the pinned upstream Ada tag. |
 | `verify` | Packs with the completeness gate active and consumes the package from a clean project on five platforms, Alpine included. |
-| `publish` | Waits on the `production` environment approval, then verifies checksums, packs, builds the SBOM, pushes to nuget.org, and creates the GitHub release. |
+| `checksums` | Compares the natives this run built against `native/CHECKSUMS.txt`, before anyone is asked to approve. |
+| `publish` | Waits on the `production` environment approval, then packs, builds the SBOM, pushes to nuget.org, and creates the GitHub release. A dry run skips the approval and the push. |
 | `verify published` | Called by `release.yml` after `publish`. Waits for nuget.org validation, then installs the package from the live feed on five platforms. |
 
 Approve the deployment at the run's page, under `publish`, `Review deployments`.
