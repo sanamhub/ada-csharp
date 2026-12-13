@@ -9,7 +9,11 @@ namespace Ada.Url;
 public static class AdaLibrary
 {
     /// <summary>The upstream ada-url/ada release this library is built and tested against.</summary>
-    public const string PinnedVersion = "4.0.0";
+    /// <remarks>
+    /// A property rather than a constant: a constant is copied into the caller at compile time, so
+    /// a caller would keep reporting the old version after a package upgrade until it recompiled.
+    /// </remarks>
+    public static string PinnedVersion { get; } = "4.0.0";
 
     /// <summary>The version string reported by the native library actually loaded.</summary>
     /// <remarks>

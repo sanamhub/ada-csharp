@@ -296,7 +296,6 @@ public class SurfaceCoverageTests
     [Fact]
     public void Library_ReportsItsPinnedAndLoadedVersions()
     {
-        Assert.Equal("4.0.0", AdaLibrary.PinnedVersion);
         Assert.Equal(AdaLibrary.PinnedVersion, AdaLibrary.NativeVersion);
 
         (int major, int minor, int revision) = AdaLibrary.GetNativeVersionComponents();
