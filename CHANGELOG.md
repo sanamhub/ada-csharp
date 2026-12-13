@@ -5,6 +5,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-13
+
+The first stable release. The public API is the one that shipped in 0.1.1, with no breaking
+change; SemVer applies from here. Package validation now compares every build against 0.1.1, so a
+member cannot be removed by accident.
+
 ### Changed
 
 - The vendored web-platform-tests URL corpus moves from `13748c36` to `db49fbe8`, adding 122

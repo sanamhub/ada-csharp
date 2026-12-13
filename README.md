@@ -7,7 +7,8 @@
 
 WHATWG compliant URL parsing for .NET, built on [Ada](https://github.com/ada-url/ada), the C++ URL
 parser behind Node.js. It parses URLs the way browsers do, allocates nothing on the UTF-8 path, and
-is up to 1.9x faster than `System.Uri`.
+is up to 1.9x faster than `System.Uri`. Ada lists it among its
+[community maintained bindings](https://github.com/ada-url/ada#community-maintained).
 
 ```csharp
 using var url = AdaUrl.Parse("https://example.org/path/../file.txt"u8);
@@ -15,8 +16,9 @@ Encoding.UTF8.GetString(url.Href);      // https://example.org/file.txt
 Encoding.UTF8.GetString(url.Hostname);  // example.org
 ```
 
-> **Status:** 0.x. The conformance suite passes in full on every supported platform and the public
-> API has not changed since the first beta, but under SemVer a minor version may still break it.
+> **Status:** 1.0. Semantic Versioning applies from here: a minor or patch release will not break
+> the public API. The bundled Ada version moves in a minor release, unless the Ada C API itself
+> breaks, which would be a major.
 
 ## Install
 
@@ -25,7 +27,8 @@ dotnet add package Ada.Url
 ```
 
 Requires .NET 10. Native binaries for `win-x64`, `win-arm64`, `linux-x64`, `linux-arm64`,
-`linux-musl-x64`, `linux-musl-arm64`, `osx-x64` and `osx-arm64` ship inside the package.
+`linux-musl-x64`, `linux-musl-arm64`, `osx-x64` and `osx-arm64` ship inside the package, built from
+Ada v4.0.0. The pinned tag is [`native/ADA_TAG`](https://github.com/sanamhub/ada-csharp/blob/main/native/ADA_TAG).
 
 ## Usage
 

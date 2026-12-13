@@ -26,9 +26,12 @@
    that is new evidence against ADR-0011 and needs a decision, not a regenerated manifest.
 4. `PublicAPI.Unshipped.txt` entries are moved to `PublicAPI.Shipped.txt` for a stable release.
 5. CI is green on `main`.
+6. `native/ADA_TAG` is the tag you mean to ship. Moving it is a deliberate change gated by the
+   conformance suite (ADR-0003), never a side effect of a release.
 
-The first three are checked by the `preflight` job before anything is built, so getting one
-wrong costs seconds rather than a whole release.
+The first two are checked by the `preflight` job before anything is built, so getting one wrong
+costs seconds rather than a whole release. The manifest is checked against the natives this run
+built, in `verify`, before the package is consumed.
 
 ## Releasing
 
