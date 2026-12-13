@@ -7,7 +7,7 @@ This package redistributes native binaries built from third-party source.
 1. Ada URL parser  (ada-url/ada)
 --------------------------------
 Upstream:  https://github.com/ada-url/ada
-Version:   v4.0.0 (pinned; see Directory.Build.props / AdaUrlUpstreamTag)
+Version:   v4.0.0 (pinned; native/ADA_TAG is the source of truth)
 License:   Apache-2.0 OR MIT  (dual-licensed; this project relies on the MIT option)
 
 The files runtimes/<rid>/native/ada.dll, libada.so and libada.dylib in this package

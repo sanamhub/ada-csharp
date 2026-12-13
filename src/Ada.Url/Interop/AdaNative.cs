@@ -34,8 +34,8 @@ internal static unsafe partial class AdaNative
     internal const string LibraryName = "ada";
 
     /// <summary>
-    /// The <c>ada_url_omitted</c> sentinel, checked against <c>ada_c.h</c> at upstream tag
-    /// v4.0.0. Every <see cref="uint"/> field of the components struct can carry it, not just
+    /// The <c>ada_url_omitted</c> sentinel, checked against <c>ada_c.h</c> at the tag in
+    /// native/ADA_TAG. Every <see cref="uint"/> field of the components struct can carry it, not just
     /// port. Casting it to <see cref="int"/> without checking gives -1 and an out of range slice.
     /// </summary>
     internal const uint Omitted = 0xFFFFFFFFu;

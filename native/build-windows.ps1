@@ -90,7 +90,7 @@ function New-AdaExportsDef {
 
     $names = @($names | Sort-Object -Unique)
 
-    # v4.0.0 declares 79. A parser that quietly matched almost nothing would produce a DLL that
+    # The pinned tag declares 79. A parser that quietly matched almost nothing would produce a DLL that
     # exports almost nothing, which links, ships, and then throws EntryPointNotFoundException on
     # the consumer's first call. Fail here instead.
     if ($names.Count -lt 60) {

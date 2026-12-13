@@ -59,8 +59,8 @@ on:
         type: string
         default: '3'
       ada-tag:
+        description: 'Ada release tag to build. Empty means native/ADA_TAG.'
         type: string
-        default: v4.0.0
 
 permissions:
   contents: read
@@ -79,10 +79,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: resolve the ada tag
+        shell: bash
+        env:
+          REQUESTED: ${{ inputs.ada-tag }}
+        run: echo "ADA_TAG=${REQUESTED:-$(cat native/ADA_TAG)}" >> "$GITHUB_ENV"
+
       - name: build each variant
         shell: pwsh
         env:
-          ADA_TAG: ${{ inputs.ada-tag }}
           VARIANTS: ${{ inputs.variants }}
           RID: ${{ inputs.rid }}
         run: |
