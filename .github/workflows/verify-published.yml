@@ -48,12 +48,12 @@ jobs:
         include:
           - { name: linux-x64,      os: ubuntu-24.04,     container: '' }
           - { name: linux-arm64,    os: ubuntu-24.04-arm, container: '' }
-          - { name: osx-arm64,      os: macos-14,         container: '' }
+          - { name: osx-arm64,      os: macos-15,         container: '' }
           - { name: win-x64,        os: windows-2022,     container: '' }
           - { name: win-arm64,      os: windows-11-arm,   container: '' }
           - { name: linux-musl-x64, os: ubuntu-24.04,     container: 'mcr.microsoft.com/dotnet/sdk:10.0-alpine' }
           - { name: linux-musl-arm64, os: ubuntu-24.04-arm, container: '', alpine: 'mcr.microsoft.com/dotnet/sdk:10.0-alpine' }
-          # osx-x64 needs an Intel host, and macos-13 queues for tens of minutes. nightly.yml
+          # osx-x64 needs an Intel host, and macos-15-intel queues for tens of minutes. nightly.yml
           # covers it, where waiting costs nothing.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

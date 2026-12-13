@@ -21,8 +21,8 @@ env:
 
 jobs:
   natives:
-    # Only the RIDs build-test actually runs on. macos-13 can sit queued for tens of minutes,
-    # and because `needs` is job level one stuck matrix leg blocks the whole run. osx-x64 and
+    # Only the RIDs build-test actually runs on. An Intel macOS host can sit queued for tens of
+    # minutes, and because `needs` is job level one stuck matrix leg blocks the whole run. osx-x64 and
     # linux-musl-x64 are built by the release workflow and by the packaging job, neither of
     # which gates a pull request.
     uses: ./.github/workflows/native.yml
@@ -32,7 +32,7 @@ jobs:
          {"rid":"win-arm64","os":"windows-2022"},
          {"rid":"linux-x64","os":"ubuntu-24.04"},
          {"rid":"linux-arm64","os":"ubuntu-24.04-arm"},
-         {"rid":"osx-arm64","os":"macos-14"}]
+         {"rid":"osx-arm64","os":"macos-15"}]
 
   build-test:
     name: build+test (${{ matrix.rid }})
@@ -49,7 +49,7 @@ jobs:
           - { os: windows-11-arm,   rid: win-arm64   }
           - { os: ubuntu-24.04,     rid: linux-x64   }
           - { os: ubuntu-24.04-arm, rid: linux-arm64 }
-          - { os: macos-14,         rid: osx-arm64   }
+          - { os: macos-15,         rid: osx-arm64   }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0

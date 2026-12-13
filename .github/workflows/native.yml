@@ -14,7 +14,7 @@ on:
       rids:
         description: >
           JSON array of matrix entries to build. Callers that only need a few RIDs should say
-          so. macos-13 in particular can sit queued for tens of minutes, and because `needs` is
+          so. macos-15-intel in particular can sit queued for tens of minutes, and because `needs` is
           job level, one stuck leg blocks every job downstream of this workflow.
         type: string
         default: >-
@@ -24,8 +24,8 @@ on:
            {"rid":"linux-arm64","os":"ubuntu-24.04-arm"},
            {"rid":"linux-musl-x64","os":"ubuntu-24.04"},
            {"rid":"linux-musl-arm64","os":"ubuntu-24.04-arm"},
-           {"rid":"osx-x64","os":"macos-14"},
-           {"rid":"osx-arm64","os":"macos-14"}]
+           {"rid":"osx-x64","os":"macos-15"},
+           {"rid":"osx-arm64","os":"macos-15"}]
     secrets:
       MACOS_SIGNING_IDENTITY:
         required: false
@@ -48,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(inputs.rids || '[{"rid":"win-x64","os":"windows-2022"},{"rid":"win-arm64","os":"windows-2022"},{"rid":"linux-x64","os":"ubuntu-24.04"},{"rid":"linux-arm64","os":"ubuntu-24.04-arm"},{"rid":"linux-musl-x64","os":"ubuntu-24.04"},{"rid":"linux-musl-arm64","os":"ubuntu-24.04-arm"},{"rid":"osx-x64","os":"macos-14"},{"rid":"osx-arm64","os":"macos-14"}]') }}
+        include: ${{ fromJSON(inputs.rids || '[{"rid":"win-x64","os":"windows-2022"},{"rid":"win-arm64","os":"windows-2022"},{"rid":"linux-x64","os":"ubuntu-24.04"},{"rid":"linux-arm64","os":"ubuntu-24.04-arm"},{"rid":"linux-musl-x64","os":"ubuntu-24.04"},{"rid":"linux-musl-arm64","os":"ubuntu-24.04-arm"},{"rid":"osx-x64","os":"macos-15"},{"rid":"osx-arm64","os":"macos-15"}]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
