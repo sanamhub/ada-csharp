@@ -11,6 +11,16 @@ The first stable release. The public API is the one that shipped in 0.1.1, with 
 change; SemVer applies from here. Package validation now compares every build against 0.1.1, so a
 member cannot be removed by accident.
 
+### Added
+
+- Published benchmark results for 1.0.0, in `docs/benchmarks/1.0.0/`, covering the five platforms
+  with a hosted runner. Parse and read three properties is 2.1x faster than `System.Uri` on Linux
+  x64, 1.9x on Linux arm64, 1.5x on macOS arm64, 1.4x on Windows arm64 and 6 percent slower on
+  Windows x64. Every ratio is a same-process comparison on the same runner, which is the only
+  kind this project publishes. The Linux natives in the run match `native/CHECKSUMS.txt`; the
+  macOS and Windows ones were rebuilt on a newer runner image and do not, which is the drift
+  `docs/performance.md` now states.
+
 ### Changed
 
 - The vendored web-platform-tests URL corpus moves from `13748c36` to `db49fbe8`, adding 122

@@ -7,7 +7,7 @@
 
 WHATWG compliant URL parsing for .NET, built on [Ada](https://github.com/ada-url/ada), the C++ URL
 parser behind Node.js. It parses URLs the way browsers do, allocates nothing on the UTF-8 path, and
-is up to 1.9x faster than `System.Uri`. Ada lists it among its
+is up to 2.1x faster than `System.Uri`. Ada lists it among its
 [community maintained bindings](https://github.com/ada-url/ada#community-maintained).
 
 ```csharp
@@ -80,16 +80,14 @@ generated from the corpus by a test.
 
 ## Performance
 
-| Platform | Parse and read three properties | Allocated |
-| --- | ---: | --- |
-| Linux x64 | **1.9x faster** | **0 B** against 288 B |
-| Linux arm64 | **1.9x faster** | **0 B** against 288 B |
-| macOS arm64 | **1.4x faster** | **0 B** against 288 B |
-| Windows x64 | about level | **0 B** against 288 B |
+Parsing a URL and reading three properties is **2.1x faster than `System.Uri` on Linux x64**,
+1.9x on Linux arm64, 1.5x on macOS arm64 and 1.4x on Windows arm64. On Windows x64 it is 6%
+slower. **Allocation is zero on every platform** on the span path, against 288 B for the same work
+through `System.Uri`.
 
-Zero allocation holds on every platform. Speed depends on it: Windows is level because its heap
-makes Ada's two internal allocations per parse about 4x more expensive than on Linux. Measured on
-0.1.0. Details, per-call numbers and a pattern for high volume loops on Windows are in
+Windows x64 is the exception on speed because its heap makes Ada's two internal allocations per
+parse about 4x more expensive than on Linux. Per-call numbers, the raw output for every platform
+and a pattern for high volume loops on Windows are in
 [`docs/performance.md`](https://github.com/sanamhub/ada-csharp/blob/main/docs/performance.md).
 
 ## Limits
