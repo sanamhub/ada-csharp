@@ -1,8 +1,8 @@
 # ADR-0012: The native manifest follows the toolchain
 
-- **Status:** proposed
+- **Status:** accepted
 - **Date:** 2026-12-14
-- **Approved by:** pending
+- **Approved by:** Sanam
 - **Amends:** ADR-0011, the last paragraph of Consequences
 - **Follows:** ADR-0010, ADR-0011
 
