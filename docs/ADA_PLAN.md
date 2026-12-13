@@ -1,5 +1,10 @@
 # Ada.Url engineering plan
 
+> **Historical, not current.** This is the plan written before the first release. It is kept
+> because ADR-0001 and the changelog link into it. The code, the ADRs and the README state every
+> decision as it stands now; the pinned tag and the counts below are from before the first
+> release and are not maintained.
+
 Design and build plan for a .NET wrapper around the [Ada](https://github.com/ada-url/ada) URL
 parser. No implementation code ships with this document. Signatures, CMake calls, YAML, and
 `.csproj` fragments here are blueprints.
