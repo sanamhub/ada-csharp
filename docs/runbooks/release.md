@@ -21,9 +21,10 @@
    checks four RIDs weekly by building each twice in one job, as a sample. It cannot see drift
    across runner images; `win-drift.yml` can.
 
-   If a checksum fails, treat it as a real mismatch until shown otherwise. For a Windows RID, run
-   `win-drift.yml` before touching this file: if the `ipo=off` hash moved with the runner image,
-   that is new evidence against ADR-0011 and needs a decision, not a regenerated manifest.
+   If a checksum fails, treat it as a real mismatch until shown otherwise. Regenerate only when a
+   named toolchain version moved and `reproducible.yml` is green for that RID on the new toolchain,
+   and cite both in the PR (ADR-0012). For a Windows RID, `win-drift.yml` prints the `cl.exe` and
+   `link.exe` versions. If nothing in the toolchain moved, the release stops.
 4. `PublicAPI.Unshipped.txt` entries are moved to `PublicAPI.Shipped.txt` for a stable release.
 5. CI is green on `main`.
 6. `native/ADA_TAG` is the tag you mean to ship. Moving it is a deliberate change gated by the

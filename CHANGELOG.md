@@ -23,6 +23,10 @@ member cannot be removed by accident.
 
 ### Changed
 
+- The macOS and Windows natives are rebuilt on current toolchains: `macos-15` replaces the retired
+  `macos-14`, and MSVC moved from 19.44.35228 to 19.44.35230. Sources and the Ada tag did not
+  change. `native/CHECKSUMS.txt` is refreshed under the rule in ADR-0012: a named toolchain
+  version moved, and the build reproduces on the new one.
 - The vendored web-platform-tests URL corpus moves from `13748c36` to `db49fbe8`, adding 122
   cases, mostly IPv6 host parsing. The conformance suite passes on it unchanged. The
   `System.Uri` comparison now covers 623 absolute URLs instead of 538 and finds 215 differences
