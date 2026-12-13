@@ -99,7 +99,7 @@ Ada.Url.AdaUrlHandle.HasPort.get -> bool
 Ada.Url.AdaUrlHandle.HasSearch.get -> bool
 Ada.Url.AdaUrlHandle.TryGetOrigin(System.Span<byte> destination, out int written) -> bool
 Ada.Url.AdaUrlHandle.TrySetHost(scoped System.ReadOnlySpan<byte> utf8) -> bool
-const Ada.Url.AdaLibrary.PinnedVersion = "4.0.0" -> string!
+const Ada.Url.AdaLibrary.PinnedVersion = "4.1.1" -> string!
 const Ada.Url.AdaUrlComponents.Omitted = 4294967295 -> uint
 override Ada.Url.AdaSearchParams.ToString() -> string!
 override Ada.Url.AdaUrlComponents.Equals(object? obj) -> bool

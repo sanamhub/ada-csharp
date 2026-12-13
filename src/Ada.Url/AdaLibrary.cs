@@ -9,7 +9,7 @@ namespace Ada.Url;
 public static class AdaLibrary
 {
     /// <summary>The upstream ada-url/ada release this library is built and tested against.</summary>
-    public const string PinnedVersion = "4.0.0";
+    public const string PinnedVersion = "4.1.1";
 
     /// <summary>The version string reported by the native library actually loaded.</summary>
     /// <remarks>

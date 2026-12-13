@@ -7,14 +7,14 @@ This package redistributes native binaries built from third-party source.
 1. Ada URL parser  (ada-url/ada)
 --------------------------------
 Upstream:  https://github.com/ada-url/ada
-Version:   v4.0.0 (pinned; native/ADA_TAG is the source of truth)
+Version:   v4.1.1 (pinned; native/ADA_TAG is the source of truth)
 License:   Apache-2.0 OR MIT  (dual-licensed; this project relies on the MIT option)
 
 The files runtimes/<rid>/native/ada.dll, libada.so and libada.dylib in this package
-are compiled from unmodified Ada v4.0.0 sources. Build flags and CMake invocations are
+are compiled from unmodified Ada v4.1.1 sources. Build flags and CMake invocations are
 recorded in native/.
 
-Full license text: https://github.com/ada-url/ada/blob/v4.0.0/LICENSE-MIT
+Full license text: https://github.com/ada-url/ada/blob/v4.1.1/LICENSE-MIT
 
 
 2. simdutf  (simdutf/simdutf)
