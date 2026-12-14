@@ -7,7 +7,7 @@
 
 WHATWG compliant URL parsing for .NET, built on [Ada](https://github.com/ada-url/ada), the C++ URL
 parser behind Node.js. It parses URLs the way browsers do, allocates nothing on the UTF-8 path, and
-is up to 2.1x faster than `System.Uri`. Ada lists it among its
+is up to 1.9x faster than `System.Uri`. Ada lists it among its
 [community maintained bindings](https://github.com/ada-url/ada#community-maintained).
 
 ```csharp
@@ -15,10 +15,6 @@ using var url = AdaUrl.Parse("https://example.org/path/../file.txt"u8);
 Encoding.UTF8.GetString(url.Href);      // https://example.org/file.txt
 Encoding.UTF8.GetString(url.Hostname);  // example.org
 ```
-
-> **Status:** 1.0. Semantic Versioning applies from here: a minor or patch release will not break
-> the public API. The bundled Ada version moves in a minor release, unless the Ada C API itself
-> breaks, which would be a major.
 
 ## Install
 
@@ -80,14 +76,22 @@ generated from the corpus by a test.
 
 ## Performance
 
-Parsing a URL and reading three properties is **2.1x faster than `System.Uri` on Linux x64**,
-1.9x on Linux arm64, 1.5x on macOS arm64 and 1.4x on Windows arm64. On Windows x64 it is 6%
-slower. **Allocation is zero on every platform** on the span path, against 288 B for the same work
-through `System.Uri`.
+Against `System.Uri` on .NET 11, same process, same machine. Speedup above 1x means Ada.Url is
+faster.
 
-Windows x64 is the exception on speed because its heap makes Ada's two internal allocations per
-parse about 4x more expensive than on Linux. Per-call numbers, the raw output for every platform
-and a pattern for high volume loops on Windows are in
+| Platform | Plain URL, read 3 parts | Hard URL, read 4 parts | Allocated (plain / hard) |
+| --- | ---: | ---: | --- |
+| Linux x64 | **1.9x** | **1.1x** | **0 B** against 288 B / 1,312 B |
+| Linux arm64 | **1.7x** | **1.2x** | **0 B** against 288 B / 1,312 B |
+| macOS arm64 | **1.3x** | 0.8x | **0 B** against 288 B / 1,312 B |
+| Windows arm64 | **1.2x** | 0.9x | **0 B** against 288 B / 1,312 B |
+| Windows x64 | 0.8x | 0.7x | **0 B** against 288 B / 1,312 B |
+
+Allocation is the result that holds everywhere. Speed depends on the platform: Windows x64 is
+slower because its heap makes Ada's two internal allocations per parse about 4x more expensive
+than on Linux, and on a hard URL (IDNA, percent encoding, dot segments) `System.Uri` is ahead
+outside Linux. Per-call numbers, the raw output for every platform and a pattern for high volume
+loops on Windows are in
 [`docs/performance.md`](https://github.com/sanamhub/ada-csharp/blob/main/docs/performance.md).
 
 ## Limits

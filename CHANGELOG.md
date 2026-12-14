@@ -5,7 +5,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-13
+## [1.0.0] - 2026-12-14
 
 The first stable release. The public API is the one that shipped in 0.1.1, apart from
 `AdaLibrary.PinnedVersion` below. SemVer applies from here. Package validation now compares every
@@ -14,12 +14,11 @@ build against 0.1.1, so a member cannot be removed by accident.
 ### Added
 
 - Published benchmark results for 1.0.0, in `docs/benchmarks/1.0.0/`, covering the five platforms
-  with a hosted runner. Parse and read three properties is 2.1x faster than `System.Uri` on Linux
-  x64, 1.9x on Linux arm64, 1.5x on macOS arm64, 1.4x on Windows arm64 and 6 percent slower on
-  Windows x64. Every ratio is a same-process comparison on the same runner, which is the only
-  kind this project publishes. The Linux natives in the run match `native/CHECKSUMS.txt`; the
-  macOS and Windows ones were rebuilt on a newer runner image and do not, which is the drift
-  `docs/performance.md` now states.
+  with a hosted runner, measured on .NET 11. Parse and read three properties is 1.9x faster than
+  `System.Uri` on Linux x64, 1.7x on Linux arm64, 1.3x on macOS arm64, 1.2x on Windows arm64 and
+  19 percent slower on Windows x64, with zero allocation on every platform. Every ratio is a
+  same-process comparison on the same runner, which is the only kind this project publishes. The
+  natives in the run match `native/CHECKSUMS.txt`.
 
 ### Changed
 
