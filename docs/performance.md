@@ -15,30 +15,29 @@ The harness runs on .NET 11 (`benchmarks/global.json`), so `System.Uri` is the v
 project gets today. The library itself targets `net10.0`.
 
 Those pages print BenchmarkDotNet's `Ratio` column, which is the inverse of the speedups here:
-`0.47x` there is `2.1x` on this page.
-
-The Linux natives in that run are the ones `native/CHECKSUMS.txt` lists. The macOS and Windows
-natives were rebuilt on a newer runner image and their bytes differ from the manifest even with
-`/GL` off: the drift described in [#97](https://github.com/sanamhub/ada-csharp/pull/97). Same
-source tag, so the ratios stand; the hashes do not match.
+`0.50x` there is `2.0x` on this page. The natives in that run are byte for byte the ones
+`native/CHECKSUMS.txt` lists.
 
 ## Summary
 
-| Platform | Parse and read three properties | Allocated |
-| --- | ---: | --- |
-| Linux x64 | **2.1x faster** | **0 B** against 288 B |
-| Linux arm64 | **1.9x faster** | **0 B** against 288 B |
-| macOS arm64 | **1.5x faster** | **0 B** against 288 B |
-| Windows arm64 | **1.4x faster** | **0 B** against 288 B |
-| Windows x64 | 6% slower | **0 B** against 288 B |
+| Platform | Plain URL, read 3 parts | Hard URL, read 4 parts | Allocated (plain / hard) |
+| --- | ---: | ---: | --- |
+| Linux x64 | **1.9x faster** | **1.1x faster** | **0 B** against 288 B / 1,312 B |
+| Linux arm64 | **1.7x faster** | **1.2x faster** | **0 B** against 288 B / 1,312 B |
+| macOS arm64 | **1.3x faster** | 20% slower | **0 B** against 288 B / 1,312 B |
+| Windows arm64 | **1.2x faster** | 11% slower | **0 B** against 288 B / 1,312 B |
+| Windows x64 | 19% slower | 39% slower | **0 B** against 288 B / 1,312 B |
 
-Allocation is the result that holds everywhere. A service parsing 50,000 URLs a second allocates
-about 100 MB a second through `System.Uri` and nothing through the span path, and that difference
-shows up as GC pauses rather than nanoseconds. Getting it needs UTF-8 in and spans out. `string` in
-and `string` out still wins, by less.
+Allocation is the result that holds everywhere. A service parsing 100,000 plain URLs a second
+allocates about 29 MB a second through `System.Uri` and nothing through the span path, and that
+difference shows up as GC pauses rather than nanoseconds. Getting it needs UTF-8 in and spans out.
+`string` in and `string` out still wins on Linux, by less.
 
-These numbers are from the 1.0.0 run, with Windows built without `/GL` as it has shipped since
-0.1.1. [ADR-0011](adr/0011-ship-windows-natives-without-gl.md) has what turning it off cost.
+These numbers are from the 1.0.0 run on .NET 11, with Windows built without `/GL` as it has
+shipped since 0.1.1. [ADR-0011](adr/0011-ship-windows-natives-without-gl.md) has what turning it
+off cost. The same benchmarks on .NET 10 had Linux x64 at 2.1x and Windows x64 at 6% slower. The
+natives did not change, so the shift is `System.Uri`: .NET 11 made it faster, and it allocates
+1,312 B on the hard URL instead of 2,160 B.
 
 ## Linux x64
 
@@ -46,31 +45,31 @@ A plain URL, `https://example.com/path`:
 
 | Call | Ada.Url | `System.Uri` | Speedup | Allocated |
 | --- | ---: | ---: | ---: | --- |
-| `TryParse` then 3 spans | **96 ns** | 205 ns | **2.1x** | **0 B** against 288 B |
-| `TryParse` then all 10 | **104 ns** | 205 ns | **2.0x** | **0 B** against 288 B |
-| `TryParse` then `GetString` | 111 ns | 205 ns | 1.8x | 72 B against 288 B |
-| `string` in, `string` out | 122 ns | 205 ns | 1.7x | 72 B against 288 B |
+| `TryParse` then 3 spans | **62 ns** | 122 ns | **1.9x** | **0 B** against 288 B |
+| `TryParse` then all 10 | **73 ns** | 122 ns | **1.7x** | **0 B** against 288 B |
+| `TryParse` then `GetString` | 76 ns | 122 ns | 1.6x | 72 B against 288 B |
+| `string` in, `string` out | 83 ns | 122 ns | 1.5x | 72 B against 288 B |
 
 A hard URL, with credentials, a non default port, an internationalised host, dot segments and a
 heavy percent encoded query:
 
 | Call | Ada.Url | `System.Uri` | Speedup | Allocated |
 | --- | ---: | ---: | ---: | --- |
-| `TryNormalize(utf8, buffer, out n)` | **1,228 ns** | 1,758 ns | **1.4x** | **0 B** against 2,160 B |
-| `TryParse` then 4 spans | **1,236 ns** | 1,758 ns | **1.4x** | **0 B** against 2,160 B |
-| `string` in, `string` out | 1,404 ns | 1,758 ns | 1.3x | 392 B against 2,160 B |
+| `TryNormalize(utf8, buffer, out n)` | **795 ns** | 912 ns | **1.1x** | **0 B** against 1,312 B |
+| `TryParse` then 4 spans | **796 ns** | 912 ns | **1.1x** | **0 B** against 1,312 B |
+| `string` in, `string` out | 891 ns | 912 ns | 1.0x | 392 B against 1,312 B |
 
-Both parsers slow down on the hard URL, because IDNA and percent decoding are expensive. The gap
-that widens is allocation.
+Both parsers slow down on the hard URL, because IDNA and percent decoding are expensive. Speed
+there is close to even; the gap that stays is allocation.
 
 ## Validating without parsing
 
 `CanParse` answers "is this a valid URL" without building anything. Against `Uri.TryCreate` with
-the result discarded it is 1.8x faster on a plain URL and slightly slower on a corpus heavy in
-internationalised hosts, where full UTS-46 costs more than what `System.Uri` does.
+the result discarded it is 1.2x faster on a plain URL on Linux x64 and about 1.4x slower on a
+corpus heavy in internationalised hosts, where full UTS-46 costs more than what `System.Uri` does.
 
-Use it because it allocates nothing and is three times cheaper than parsing and discarding the
-result, not because it beats `System.Uri` by a wide margin.
+Use it because it allocates nothing and is two to three times cheaper than parsing and discarding
+the result, not because it beats `System.Uri`.
 
 ## Why Windows is slower
 
@@ -116,7 +115,7 @@ you need first, the same rule as for every setter.
 ## Sustained throughput
 
 Ten million parses over a million distinct URLs, one thread of a 16 core x64 desktop on Windows,
-using the published package. Windows, so read this as the pessimistic case.
+using the published package on .NET 10. Windows, so read this as the pessimistic case.
 
 | Work | Rate | Per URL | Allocated |
 | --- | ---: | ---: | --- |

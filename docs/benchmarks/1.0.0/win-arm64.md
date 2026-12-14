@@ -6,166 +6,168 @@ Ratios are comparable within this file. Absolute nanoseconds are not comparable
 with another platform's file, because the hardware differs.
 
 
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2) (Hyper-V)
+BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2) (Hyper-V)
 Cobalt 100 3.40GHz, 1 CPU, 4 logical and 4 physical cores
-.NET SDK 10.0.405
-  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), Arm64 RyuJIT armv8.0-a
-  DefaultJob : .NET 10.0.16 (10.0.16, 10.0.1626.57010), Arm64 RyuJIT armv8.0-a
+Memory: 15.99 GB Total, 12.93 GB Available
+.NET SDK 11.0.101
+  [Host]     : .NET 11.0.1 (11.0.1, 11.0.126.57004), Arm64 RyuJIT armv8.0-a
+  DefaultJob : .NET 11.0.1 (11.0.1, 11.0.126.57004), Arm64 RyuJIT armv8.0-a
 
 
  Type                     | Method                            | Categories   | Length | WorkingSet | Mean        | Error    | StdDev   | Median      | Ratio | RatioSD | Baseline | Gen0   | Allocated | Alloc Ratio |
 ------------------------- |---------------------------------- |------------- |------- |----------- |------------:|---------:|---------:|------------:|------:|--------:|--------- |-------:|----------:|------------:|
- TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 16     | ?          |    45.95 ns | 0.039 ns | 0.037 ns |    45.95 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 16     | ?          |    63.00 ns | 0.058 ns | 0.051 ns |    63.01 ns |  1.37 |    0.00 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_Ascii                       |              | 16     | ?          |    65.28 ns | 0.053 ns | 0.047 ns |    65.28 ns |  1.42 |    0.00 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_NonAscii                    |              | 16     | ?          |    66.21 ns | 0.067 ns | 0.063 ns |    66.22 ns |  1.44 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 16     | ?          |    47.61 ns | 0.072 ns | 0.060 ns |    47.63 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_Ascii                       |              | 16     | ?          |    63.56 ns | 0.061 ns | 0.054 ns |    63.57 ns |  1.34 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_NonAscii                    |              | 16     | ?          |    63.77 ns | 0.078 ns | 0.069 ns |    63.79 ns |  1.34 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 16     | ?          |    68.75 ns | 0.064 ns | 0.056 ns |    68.76 ns |  1.44 |    0.00 | No       |      - |         - |          NA |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 64     | ?          |    44.73 ns | 0.047 ns | 0.044 ns |    44.73 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_Ascii                       |              | 64     | ?          |    62.82 ns | 0.082 ns | 0.072 ns |    62.83 ns |  1.40 |    0.00 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 64     | ?          |    67.44 ns | 0.052 ns | 0.049 ns |    67.44 ns |  1.51 |    0.00 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_NonAscii                    |              | 64     | ?          |    78.52 ns | 0.069 ns | 0.061 ns |    78.51 ns |  1.76 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 64     | ?          |    47.05 ns | 0.109 ns | 0.102 ns |    47.03 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_Ascii                       |              | 64     | ?          |    61.78 ns | 0.068 ns | 0.061 ns |    61.78 ns |  1.31 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 64     | ?          |    69.90 ns | 0.048 ns | 0.042 ns |    69.90 ns |  1.49 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_NonAscii                    |              | 64     | ?          |    76.40 ns | 0.068 ns | 0.060 ns |    76.39 ns |  1.62 |    0.00 | No       |      - |         - |          NA |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 170    | ?          |    44.74 ns | 0.040 ns | 0.035 ns |    44.74 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 170    | ?          |    70.87 ns | 0.055 ns | 0.046 ns |    70.85 ns |  1.58 |    0.00 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_Ascii                       |              | 170    | ?          |    71.98 ns | 0.043 ns | 0.038 ns |    71.99 ns |  1.61 |    0.00 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_NonAscii                    |              | 170    | ?          |   115.87 ns | 0.052 ns | 0.046 ns |   115.86 ns |  2.59 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 170    | ?          |    47.01 ns | 0.081 ns | 0.076 ns |    47.01 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_Ascii                       |              | 170    | ?          |    69.84 ns | 0.109 ns | 0.102 ns |    69.80 ns |  1.49 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 170    | ?          |    75.75 ns | 0.072 ns | 0.068 ns |    75.76 ns |  1.61 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_NonAscii                    |              | 170    | ?          |   114.40 ns | 0.076 ns | 0.071 ns |   114.38 ns |  2.43 |    0.00 | No       |      - |         - |          NA |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 256    | ?          |    44.73 ns | 0.036 ns | 0.033 ns |    44.74 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 256    | ?          |    74.69 ns | 0.065 ns | 0.057 ns |    74.68 ns |  1.67 |    0.00 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_Ascii                       |              | 256    | ?          |    84.59 ns | 0.064 ns | 0.060 ns |    84.59 ns |  1.89 |    0.00 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_NonAscii                    |              | 256    | ?          |   146.35 ns | 0.086 ns | 0.072 ns |   146.35 ns |  3.27 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 256    | ?          |    47.17 ns | 0.050 ns | 0.047 ns |    47.17 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 256    | ?          |    79.80 ns | 0.091 ns | 0.081 ns |    79.78 ns |  1.69 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_Ascii                       |              | 256    | ?          |    91.58 ns | 0.083 ns | 0.069 ns |    91.58 ns |  1.94 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_NonAscii                    |              | 256    | ?          |   145.84 ns | 0.065 ns | 0.061 ns |   145.84 ns |  3.09 |    0.00 | No       |      - |         - |          NA |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 1024   | ?          |    44.65 ns | 0.039 ns | 0.034 ns |    44.65 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 1024   | ?          |   115.38 ns | 0.067 ns | 0.063 ns |   115.37 ns |  2.58 |    0.00 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_Ascii                       |              | 1024   | ?          |   124.18 ns | 0.066 ns | 0.062 ns |   124.17 ns |  2.78 |    0.00 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_NonAscii                    |              | 1024   | ?          |   433.86 ns | 0.132 ns | 0.117 ns |   433.87 ns |  9.72 |    0.01 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 1024   | ?          |    47.02 ns | 0.035 ns | 0.031 ns |    47.01 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 1024   | ?          |   121.95 ns | 0.066 ns | 0.062 ns |   121.96 ns |  2.59 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_Ascii                       |              | 1024   | ?          |   129.95 ns | 0.042 ns | 0.035 ns |   129.95 ns |  2.76 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_NonAscii                    |              | 1024   | ?          |   439.51 ns | 0.163 ns | 0.152 ns |   439.55 ns |  9.35 |    0.01 | No       |      - |         - |          NA |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 4096   | ?          |    44.70 ns | 0.073 ns | 0.065 ns |    44.70 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 4096   | ?          |   275.06 ns | 0.073 ns | 0.061 ns |   275.07 ns |  6.15 |    0.01 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_Ascii                       |              | 4096   | ?          |   285.84 ns | 0.096 ns | 0.085 ns |   285.83 ns |  6.39 |    0.01 | No       |      - |         - |          NA |
- TranscodeBenchmarks      | Utf16_NonAscii                    |              | 4096   | ?          | 1,544.46 ns | 0.587 ns | 0.549 ns | 1,544.19 ns | 34.55 |    0.05 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 4096   | ?          |    47.05 ns | 0.033 ns | 0.031 ns |    47.06 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 4096   | ?          |   279.28 ns | 0.126 ns | 0.118 ns |   279.29 ns |  5.94 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_Ascii                       |              | 4096   | ?          |   300.29 ns | 0.155 ns | 0.137 ns |   300.29 ns |  6.38 |    0.00 | No       |      - |         - |          NA |
+ TranscodeBenchmarks      | Utf16_NonAscii                    |              | 4096   | ?          | 1,547.35 ns | 0.307 ns | 0.287 ns | 1,547.22 ns | 32.89 |    0.02 | No       |      - |         - |          NA |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- UrlBenchmarks            | Ada_Basic_CanParse                | W0 validate  | ?      | ?          |    45.31 ns | 0.023 ns | 0.022 ns |    45.31 ns |  0.65 |    0.00 | No       |      - |         - |        0.00 |
- UrlBenchmarks            | SystemUri_Basic_Validate          | W0 validate  | ?      | ?          |    70.22 ns | 0.076 ns | 0.071 ns |    70.24 ns |  1.00 |    0.00 | Yes      | 0.0267 |      56 B |        1.00 |
+ UrlBenchmarks            | Ada_Basic_CanParse                | W0 validate  | ?      | ?          |    47.00 ns | 0.044 ns | 0.039 ns |    47.00 ns |  0.84 |    0.00 | No       |      - |         - |        0.00 |
+ UrlBenchmarks            | SystemUri_Basic_Validate          | W0 validate  | ?      | ?          |    56.22 ns | 0.086 ns | 0.072 ns |    56.19 ns |  1.00 |    0.00 | Yes      | 0.0268 |      56 B |        1.00 |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- UrlBenchmarks            | Ada_Basic_T1_SpanIn_SpanOut       | W1           | ?      | ?          |   146.14 ns | 0.081 ns | 0.072 ns |   146.16 ns |  0.72 |    0.00 | No       |      - |         - |        0.00 |
- UrlBenchmarks            | Ada_Basic_T1_ReadEveryComponent   | W1           | ?      | ?          |   163.69 ns | 0.100 ns | 0.093 ns |   163.70 ns |  0.80 |    0.00 | No       |      - |         - |        0.00 |
- UrlBenchmarks            | Ada_Basic_T2_SpanIn_StringOut     | W1           | ?      | ?          |   164.43 ns | 0.161 ns | 0.143 ns |   164.49 ns |  0.81 |    0.00 | No       | 0.0343 |      72 B |        0.25 |
- UrlBenchmarks            | Ada_Basic_T3_StringIn_StringOut   | W1           | ?      | ?          |   190.41 ns | 0.198 ns | 0.185 ns |   190.41 ns |  0.94 |    0.00 | No       | 0.0343 |      72 B |        0.25 |
- UrlBenchmarks            | SystemUri_Basic                   | W1           | ?      | ?          |   203.61 ns | 0.334 ns | 0.313 ns |   203.57 ns |  1.00 |    0.00 | Yes      | 0.1376 |     288 B |        1.00 |
+ UrlBenchmarks            | Ada_Basic_T1_SpanIn_SpanOut       | W1           | ?      | ?          |   149.85 ns | 0.089 ns | 0.079 ns |   149.87 ns |  0.84 |    0.00 | No       |      - |         - |        0.00 |
+ UrlBenchmarks            | Ada_Basic_T2_SpanIn_StringOut     | W1           | ?      | ?          |   166.55 ns | 0.397 ns | 0.372 ns |   166.56 ns |  0.93 |    0.00 | No       | 0.0343 |      72 B |        0.25 |
+ UrlBenchmarks            | Ada_Basic_T1_ReadEveryComponent   | W1           | ?      | ?          |   169.52 ns | 0.095 ns | 0.084 ns |   169.50 ns |  0.95 |    0.00 | No       |      - |         - |        0.00 |
+ UrlBenchmarks            | SystemUri_Basic                   | W1           | ?      | ?          |   179.24 ns | 0.381 ns | 0.356 ns |   179.36 ns |  1.00 |    0.00 | Yes      | 0.1376 |     288 B |        1.00 |
+ UrlBenchmarks            | Ada_Basic_T3_StringIn_StringOut   | W1           | ?      | ?          |   185.57 ns | 0.153 ns | 0.127 ns |   185.57 ns |  1.04 |    0.00 | No       | 0.0343 |      72 B |        0.25 |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- UrlBenchmarks            | Ada_Complex_T1_Normalize          | W2           | ?      | ?          | 1,402.50 ns | 0.859 ns | 0.804 ns | 1,402.77 ns |  0.91 |    0.00 | No       |      - |         - |        0.00 |
- UrlBenchmarks            | Ada_Complex_T1_SpanIn_SpanOut     | W2           | ?      | ?          | 1,435.88 ns | 1.628 ns | 1.523 ns | 1,435.68 ns |  0.94 |    0.00 | No       |      - |         - |        0.00 |
- UrlBenchmarks            | Ada_Complex_T3_StringIn_StringOut | W2           | ?      | ?          | 1,530.62 ns | 0.925 ns | 0.820 ns | 1,530.64 ns |  1.00 |    0.00 | No       | 0.1869 |     392 B |        0.18 |
- UrlBenchmarks            | SystemUri_Complex                 | W2           | ?      | ?          | 1,534.00 ns | 3.089 ns | 2.889 ns | 1,533.39 ns |  1.00 |    0.00 | Yes      | 1.0319 |    2160 B |        1.00 |
+ UrlBenchmarks            | SystemUri_Complex                 | W2           | ?      | ?          | 1,262.75 ns | 1.415 ns | 1.324 ns | 1,262.88 ns |  1.00 |    0.00 | Yes      | 0.6256 |    1312 B |        1.00 |
+ UrlBenchmarks            | Ada_Complex_T1_Normalize          | W2           | ?      | ?          | 1,406.60 ns | 1.134 ns | 0.947 ns | 1,406.92 ns |  1.11 |    0.00 | No       |      - |         - |        0.00 |
+ UrlBenchmarks            | Ada_Complex_T1_SpanIn_SpanOut     | W2           | ?      | ?          | 1,407.17 ns | 0.899 ns | 0.797 ns | 1,407.20 ns |  1.11 |    0.00 | No       |      - |         - |        0.00 |
+ UrlBenchmarks            | Ada_Complex_T3_StringIn_StringOut | W2           | ?      | ?          | 1,565.15 ns | 1.707 ns | 1.596 ns | 1,565.95 ns |  1.24 |    0.00 | No       | 0.1869 |     392 B |        0.30 |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- BatchBenchmarks          | Ada_ReadAll                       | W3 full read | ?      | ?          |   337.63 ns | 0.211 ns | 0.197 ns |   337.58 ns |  0.92 |    0.00 | No       |      - |         - |        0.00 |
- BatchBenchmarks          | SystemUri_ReadAll                 | W3 full read | ?      | ?          |   366.35 ns | 1.155 ns | 1.081 ns |   366.35 ns |  1.00 |    0.00 | Yes      | 0.1772 |     371 B |        1.00 |
+ BatchBenchmarks          | SystemUri_ReadAll                 | W3 full read | ?      | ?          |   284.66 ns | 0.337 ns | 0.299 ns |   284.70 ns |  1.00 |    0.00 | Yes      | 0.1753 |     367 B |        1.00 |
+ BatchBenchmarks          | Ada_ReadAll                       | W3 full read | ?      | ?          |   335.15 ns | 0.133 ns | 0.118 ns |   335.16 ns |  1.18 |    0.00 | No       |      - |         - |        0.00 |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- BatchBenchmarks          | SystemUri_ExtractHostname         | W3 hostname  | ?      | ?          |   304.87 ns | 1.151 ns | 1.076 ns |   304.28 ns |  1.00 |    0.00 | Yes      | 0.1040 |     218 B |        1.00 |
- BatchBenchmarks          | Ada_ExtractHostname               | W3 hostname  | ?      | ?          |   333.96 ns | 0.172 ns | 0.153 ns |   334.01 ns |  1.10 |    0.00 | No       |      - |         - |        0.00 |
+ BatchBenchmarks          | SystemUri_ExtractHostname         | W3 hostname  | ?      | ?          |   223.44 ns | 0.439 ns | 0.389 ns |   223.55 ns |  1.00 |    0.00 | Yes      | 0.1023 |     214 B |        1.00 |
+ BatchBenchmarks          | Ada_ExtractHostname               | W3 hostname  | ?      | ?          |   333.09 ns | 0.239 ns | 0.224 ns |   333.02 ns |  1.49 |    0.00 | No       |      - |         - |        0.00 |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- BatchBenchmarks          | SystemUri_Validate                | W3 validate  | ?      | ?          |   116.81 ns | 0.161 ns | 0.150 ns |   116.79 ns |  1.00 |    0.00 | Yes      | 0.0435 |      91 B |        1.00 |
- BatchBenchmarks          | Ada_Validate                      | W3 validate  | ?      | ?          |   167.83 ns | 0.116 ns | 0.097 ns |   167.84 ns |  1.44 |    0.00 | No       |      - |         - |        0.00 |
+ BatchBenchmarks          | SystemUri_Validate                | W3 validate  | ?      | ?          |    97.40 ns | 0.157 ns | 0.139 ns |    97.37 ns |  1.00 |    0.00 | Yes      | 0.0415 |      87 B |        1.00 |
+ BatchBenchmarks          | Ada_Validate                      | W3 validate  | ?      | ?          |   167.51 ns | 0.125 ns | 0.117 ns |   167.50 ns |  1.72 |    0.00 | No       |      - |         - |        0.00 |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- AllocationCostBenchmarks | CanParse                          | W4           | ?      | 100        |   115.81 ns | 0.492 ns | 0.460 ns |   115.64 ns |  1.00 |    0.01 | Yes      |      - |         - |          NA |
- AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 100        |   298.13 ns | 0.367 ns | 0.306 ns |   298.21 ns |  2.57 |    0.01 | No       |      - |         - |          NA |
- AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 100        |   326.48 ns | 0.633 ns | 0.529 ns |   326.40 ns |  2.82 |    0.01 | No       |      - |         - |          NA |
- AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 100        |   330.46 ns | 0.720 ns | 0.674 ns |   330.58 ns |  2.85 |    0.01 | No       |      - |         - |          NA |
- AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 100        |   340.52 ns | 0.314 ns | 0.294 ns |   340.58 ns |  2.94 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | CanParse                          | W4           | ?      | 100        |   115.52 ns | 0.286 ns | 0.253 ns |   115.46 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+ AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 100        |   297.89 ns | 0.420 ns | 0.393 ns |   297.75 ns |  2.58 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 100        |   326.31 ns | 0.498 ns | 0.466 ns |   326.32 ns |  2.82 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 100        |   329.94 ns | 0.332 ns | 0.277 ns |   329.91 ns |  2.86 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 100        |   338.78 ns | 0.349 ns | 0.309 ns |   338.79 ns |  2.93 |    0.01 | No       |      - |         - |          NA |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- AllocationCostBenchmarks | CanParse                          | W4           | ?      | 10000      |   112.09 ns | 0.310 ns | 0.290 ns |   112.08 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
- AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 10000      |   305.41 ns | 0.135 ns | 0.120 ns |   305.43 ns |  2.72 |    0.01 | No       |      - |         - |          NA |
- AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 10000      |   331.84 ns | 0.267 ns | 0.250 ns |   331.91 ns |  2.96 |    0.01 | No       |      - |         - |          NA |
- AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 10000      |   335.96 ns | 0.364 ns | 0.340 ns |   335.85 ns |  3.00 |    0.01 | No       |      - |         - |          NA |
- AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 10000      |   346.55 ns | 0.220 ns | 0.195 ns |   346.60 ns |  3.09 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | CanParse                          | W4           | ?      | 10000      |   112.70 ns | 0.567 ns | 0.531 ns |   112.60 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+ AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 10000      |   304.23 ns | 0.192 ns | 0.171 ns |   304.28 ns |  2.70 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 10000      |   330.71 ns | 0.406 ns | 0.380 ns |   330.74 ns |  2.93 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 10000      |   333.94 ns | 0.145 ns | 0.113 ns |   333.94 ns |  2.96 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 10000      |   345.64 ns | 0.214 ns | 0.167 ns |   345.68 ns |  3.07 |    0.01 | No       |      - |         - |          NA |
                           |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
- AllocationCostBenchmarks | CanParse                          | W4           | ?      | 200000     |   111.85 ns | 0.453 ns | 0.424 ns |   111.73 ns |  1.00 |    0.01 | Yes      |      - |         - |          NA |
- AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 200000     |   306.74 ns | 0.280 ns | 0.248 ns |   306.70 ns |  2.74 |    0.01 | No       |      - |         - |          NA |
- AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 200000     |   332.72 ns | 0.313 ns | 0.293 ns |   332.61 ns |  2.97 |    0.01 | No       |      - |         - |          NA |
- AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 200000     |   336.55 ns | 0.197 ns | 0.184 ns |   336.54 ns |  3.01 |    0.01 | No       |      - |         - |          NA |
- AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 200000     |   348.10 ns | 0.305 ns | 0.285 ns |   348.08 ns |  3.11 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | CanParse                          | W4           | ?      | 200000     |   111.71 ns | 0.229 ns | 0.214 ns |   111.75 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+ AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 200000     |   306.38 ns | 0.213 ns | 0.166 ns |   306.42 ns |  2.74 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 200000     |   332.36 ns | 0.182 ns | 0.152 ns |   332.42 ns |  2.98 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 200000     |   335.81 ns | 0.276 ns | 0.230 ns |   335.75 ns |  3.01 |    0.01 | No       |      - |         - |          NA |
+ AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 200000     |   347.32 ns | 0.296 ns | 0.277 ns |   347.30 ns |  3.11 |    0.01 | No       |      - |         - |          NA |
 
 ```
 
-BenchmarkDotNet v0.15.8, Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2) (Hyper-V)
+BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2) (Hyper-V)
 Cobalt 100 3.40GHz, 1 CPU, 4 logical and 4 physical cores
-.NET SDK 10.0.405
-  [Host]     : .NET 10.0.16 (10.0.16, 10.0.1626.57010), Arm64 RyuJIT armv8.0-a
-  DefaultJob : .NET 10.0.16 (10.0.16, 10.0.1626.57010), Arm64 RyuJIT armv8.0-a
+Memory: 15.99 GB Total, 12.93 GB Available
+.NET SDK 11.0.101
+  [Host]     : .NET 11.0.1 (11.0.1, 11.0.126.57004), Arm64 RyuJIT armv8.0-a
+  DefaultJob : .NET 11.0.1 (11.0.1, 11.0.126.57004), Arm64 RyuJIT armv8.0-a
 
 
 ```
 | Type                     | Method                            | Categories   | Length | WorkingSet | Mean        | Error    | StdDev   | Median      | Ratio | RatioSD | Baseline | Gen0   | Allocated | Alloc Ratio |
 |------------------------- |---------------------------------- |------------- |------- |----------- |------------:|---------:|---------:|------------:|------:|--------:|--------- |-------:|----------:|------------:|
-| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 16     | ?          |    45.95 ns | 0.039 ns | 0.037 ns |    45.95 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 16     | ?          |    63.00 ns | 0.058 ns | 0.051 ns |    63.01 ns |  1.37 |    0.00 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_Ascii                       |              | 16     | ?          |    65.28 ns | 0.053 ns | 0.047 ns |    65.28 ns |  1.42 |    0.00 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 16     | ?          |    66.21 ns | 0.067 ns | 0.063 ns |    66.22 ns |  1.44 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 16     | ?          |    47.61 ns | 0.072 ns | 0.060 ns |    47.63 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_Ascii                       |              | 16     | ?          |    63.56 ns | 0.061 ns | 0.054 ns |    63.57 ns |  1.34 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 16     | ?          |    63.77 ns | 0.078 ns | 0.069 ns |    63.79 ns |  1.34 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 16     | ?          |    68.75 ns | 0.064 ns | 0.056 ns |    68.76 ns |  1.44 |    0.00 | No       |      - |         - |          NA |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 64     | ?          |    44.73 ns | 0.047 ns | 0.044 ns |    44.73 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_Ascii                       |              | 64     | ?          |    62.82 ns | 0.082 ns | 0.072 ns |    62.83 ns |  1.40 |    0.00 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 64     | ?          |    67.44 ns | 0.052 ns | 0.049 ns |    67.44 ns |  1.51 |    0.00 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 64     | ?          |    78.52 ns | 0.069 ns | 0.061 ns |    78.51 ns |  1.76 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 64     | ?          |    47.05 ns | 0.109 ns | 0.102 ns |    47.03 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_Ascii                       |              | 64     | ?          |    61.78 ns | 0.068 ns | 0.061 ns |    61.78 ns |  1.31 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 64     | ?          |    69.90 ns | 0.048 ns | 0.042 ns |    69.90 ns |  1.49 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 64     | ?          |    76.40 ns | 0.068 ns | 0.060 ns |    76.39 ns |  1.62 |    0.00 | No       |      - |         - |          NA |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 170    | ?          |    44.74 ns | 0.040 ns | 0.035 ns |    44.74 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 170    | ?          |    70.87 ns | 0.055 ns | 0.046 ns |    70.85 ns |  1.58 |    0.00 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_Ascii                       |              | 170    | ?          |    71.98 ns | 0.043 ns | 0.038 ns |    71.99 ns |  1.61 |    0.00 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 170    | ?          |   115.87 ns | 0.052 ns | 0.046 ns |   115.86 ns |  2.59 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 170    | ?          |    47.01 ns | 0.081 ns | 0.076 ns |    47.01 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_Ascii                       |              | 170    | ?          |    69.84 ns | 0.109 ns | 0.102 ns |    69.80 ns |  1.49 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 170    | ?          |    75.75 ns | 0.072 ns | 0.068 ns |    75.76 ns |  1.61 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 170    | ?          |   114.40 ns | 0.076 ns | 0.071 ns |   114.38 ns |  2.43 |    0.00 | No       |      - |         - |          NA |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 256    | ?          |    44.73 ns | 0.036 ns | 0.033 ns |    44.74 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 256    | ?          |    74.69 ns | 0.065 ns | 0.057 ns |    74.68 ns |  1.67 |    0.00 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_Ascii                       |              | 256    | ?          |    84.59 ns | 0.064 ns | 0.060 ns |    84.59 ns |  1.89 |    0.00 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 256    | ?          |   146.35 ns | 0.086 ns | 0.072 ns |   146.35 ns |  3.27 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 256    | ?          |    47.17 ns | 0.050 ns | 0.047 ns |    47.17 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 256    | ?          |    79.80 ns | 0.091 ns | 0.081 ns |    79.78 ns |  1.69 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_Ascii                       |              | 256    | ?          |    91.58 ns | 0.083 ns | 0.069 ns |    91.58 ns |  1.94 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 256    | ?          |   145.84 ns | 0.065 ns | 0.061 ns |   145.84 ns |  3.09 |    0.00 | No       |      - |         - |          NA |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 1024   | ?          |    44.65 ns | 0.039 ns | 0.034 ns |    44.65 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 1024   | ?          |   115.38 ns | 0.067 ns | 0.063 ns |   115.37 ns |  2.58 |    0.00 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_Ascii                       |              | 1024   | ?          |   124.18 ns | 0.066 ns | 0.062 ns |   124.17 ns |  2.78 |    0.00 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 1024   | ?          |   433.86 ns | 0.132 ns | 0.117 ns |   433.87 ns |  9.72 |    0.01 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 1024   | ?          |    47.02 ns | 0.035 ns | 0.031 ns |    47.01 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 1024   | ?          |   121.95 ns | 0.066 ns | 0.062 ns |   121.96 ns |  2.59 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_Ascii                       |              | 1024   | ?          |   129.95 ns | 0.042 ns | 0.035 ns |   129.95 ns |  2.76 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 1024   | ?          |   439.51 ns | 0.163 ns | 0.152 ns |   439.55 ns |  9.35 |    0.01 | No       |      - |         - |          NA |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 4096   | ?          |    44.70 ns | 0.073 ns | 0.065 ns |    44.70 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 4096   | ?          |   275.06 ns | 0.073 ns | 0.061 ns |   275.07 ns |  6.15 |    0.01 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_Ascii                       |              | 4096   | ?          |   285.84 ns | 0.096 ns | 0.085 ns |   285.83 ns |  6.39 |    0.01 | No       |      - |         - |          NA |
-| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 4096   | ?          | 1,544.46 ns | 0.587 ns | 0.549 ns | 1,544.19 ns | 34.55 |    0.05 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf8_NoTranscode                  |              | 4096   | ?          |    47.05 ns | 0.033 ns | 0.031 ns |    47.06 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_CallerTranscodes            |              | 4096   | ?          |   279.28 ns | 0.126 ns | 0.118 ns |   279.29 ns |  5.94 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_Ascii                       |              | 4096   | ?          |   300.29 ns | 0.155 ns | 0.137 ns |   300.29 ns |  6.38 |    0.00 | No       |      - |         - |          NA |
+| TranscodeBenchmarks      | Utf16_NonAscii                    |              | 4096   | ?          | 1,547.35 ns | 0.307 ns | 0.287 ns | 1,547.22 ns | 32.89 |    0.02 | No       |      - |         - |          NA |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| UrlBenchmarks            | Ada_Basic_CanParse                | W0 validate  | ?      | ?          |    45.31 ns | 0.023 ns | 0.022 ns |    45.31 ns |  0.65 |    0.00 | No       |      - |         - |        0.00 |
-| UrlBenchmarks            | SystemUri_Basic_Validate          | W0 validate  | ?      | ?          |    70.22 ns | 0.076 ns | 0.071 ns |    70.24 ns |  1.00 |    0.00 | Yes      | 0.0267 |      56 B |        1.00 |
+| UrlBenchmarks            | Ada_Basic_CanParse                | W0 validate  | ?      | ?          |    47.00 ns | 0.044 ns | 0.039 ns |    47.00 ns |  0.84 |    0.00 | No       |      - |         - |        0.00 |
+| UrlBenchmarks            | SystemUri_Basic_Validate          | W0 validate  | ?      | ?          |    56.22 ns | 0.086 ns | 0.072 ns |    56.19 ns |  1.00 |    0.00 | Yes      | 0.0268 |      56 B |        1.00 |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| UrlBenchmarks            | Ada_Basic_T1_SpanIn_SpanOut       | W1           | ?      | ?          |   146.14 ns | 0.081 ns | 0.072 ns |   146.16 ns |  0.72 |    0.00 | No       |      - |         - |        0.00 |
-| UrlBenchmarks            | Ada_Basic_T1_ReadEveryComponent   | W1           | ?      | ?          |   163.69 ns | 0.100 ns | 0.093 ns |   163.70 ns |  0.80 |    0.00 | No       |      - |         - |        0.00 |
-| UrlBenchmarks            | Ada_Basic_T2_SpanIn_StringOut     | W1           | ?      | ?          |   164.43 ns | 0.161 ns | 0.143 ns |   164.49 ns |  0.81 |    0.00 | No       | 0.0343 |      72 B |        0.25 |
-| UrlBenchmarks            | Ada_Basic_T3_StringIn_StringOut   | W1           | ?      | ?          |   190.41 ns | 0.198 ns | 0.185 ns |   190.41 ns |  0.94 |    0.00 | No       | 0.0343 |      72 B |        0.25 |
-| UrlBenchmarks            | SystemUri_Basic                   | W1           | ?      | ?          |   203.61 ns | 0.334 ns | 0.313 ns |   203.57 ns |  1.00 |    0.00 | Yes      | 0.1376 |     288 B |        1.00 |
+| UrlBenchmarks            | Ada_Basic_T1_SpanIn_SpanOut       | W1           | ?      | ?          |   149.85 ns | 0.089 ns | 0.079 ns |   149.87 ns |  0.84 |    0.00 | No       |      - |         - |        0.00 |
+| UrlBenchmarks            | Ada_Basic_T2_SpanIn_StringOut     | W1           | ?      | ?          |   166.55 ns | 0.397 ns | 0.372 ns |   166.56 ns |  0.93 |    0.00 | No       | 0.0343 |      72 B |        0.25 |
+| UrlBenchmarks            | Ada_Basic_T1_ReadEveryComponent   | W1           | ?      | ?          |   169.52 ns | 0.095 ns | 0.084 ns |   169.50 ns |  0.95 |    0.00 | No       |      - |         - |        0.00 |
+| UrlBenchmarks            | SystemUri_Basic                   | W1           | ?      | ?          |   179.24 ns | 0.381 ns | 0.356 ns |   179.36 ns |  1.00 |    0.00 | Yes      | 0.1376 |     288 B |        1.00 |
+| UrlBenchmarks            | Ada_Basic_T3_StringIn_StringOut   | W1           | ?      | ?          |   185.57 ns | 0.153 ns | 0.127 ns |   185.57 ns |  1.04 |    0.00 | No       | 0.0343 |      72 B |        0.25 |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| UrlBenchmarks            | Ada_Complex_T1_Normalize          | W2           | ?      | ?          | 1,402.50 ns | 0.859 ns | 0.804 ns | 1,402.77 ns |  0.91 |    0.00 | No       |      - |         - |        0.00 |
-| UrlBenchmarks            | Ada_Complex_T1_SpanIn_SpanOut     | W2           | ?      | ?          | 1,435.88 ns | 1.628 ns | 1.523 ns | 1,435.68 ns |  0.94 |    0.00 | No       |      - |         - |        0.00 |
-| UrlBenchmarks            | Ada_Complex_T3_StringIn_StringOut | W2           | ?      | ?          | 1,530.62 ns | 0.925 ns | 0.820 ns | 1,530.64 ns |  1.00 |    0.00 | No       | 0.1869 |     392 B |        0.18 |
-| UrlBenchmarks            | SystemUri_Complex                 | W2           | ?      | ?          | 1,534.00 ns | 3.089 ns | 2.889 ns | 1,533.39 ns |  1.00 |    0.00 | Yes      | 1.0319 |    2160 B |        1.00 |
+| UrlBenchmarks            | SystemUri_Complex                 | W2           | ?      | ?          | 1,262.75 ns | 1.415 ns | 1.324 ns | 1,262.88 ns |  1.00 |    0.00 | Yes      | 0.6256 |    1312 B |        1.00 |
+| UrlBenchmarks            | Ada_Complex_T1_Normalize          | W2           | ?      | ?          | 1,406.60 ns | 1.134 ns | 0.947 ns | 1,406.92 ns |  1.11 |    0.00 | No       |      - |         - |        0.00 |
+| UrlBenchmarks            | Ada_Complex_T1_SpanIn_SpanOut     | W2           | ?      | ?          | 1,407.17 ns | 0.899 ns | 0.797 ns | 1,407.20 ns |  1.11 |    0.00 | No       |      - |         - |        0.00 |
+| UrlBenchmarks            | Ada_Complex_T3_StringIn_StringOut | W2           | ?      | ?          | 1,565.15 ns | 1.707 ns | 1.596 ns | 1,565.95 ns |  1.24 |    0.00 | No       | 0.1869 |     392 B |        0.30 |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| BatchBenchmarks          | Ada_ReadAll                       | W3 full read | ?      | ?          |   337.63 ns | 0.211 ns | 0.197 ns |   337.58 ns |  0.92 |    0.00 | No       |      - |         - |        0.00 |
-| BatchBenchmarks          | SystemUri_ReadAll                 | W3 full read | ?      | ?          |   366.35 ns | 1.155 ns | 1.081 ns |   366.35 ns |  1.00 |    0.00 | Yes      | 0.1772 |     371 B |        1.00 |
+| BatchBenchmarks          | SystemUri_ReadAll                 | W3 full read | ?      | ?          |   284.66 ns | 0.337 ns | 0.299 ns |   284.70 ns |  1.00 |    0.00 | Yes      | 0.1753 |     367 B |        1.00 |
+| BatchBenchmarks          | Ada_ReadAll                       | W3 full read | ?      | ?          |   335.15 ns | 0.133 ns | 0.118 ns |   335.16 ns |  1.18 |    0.00 | No       |      - |         - |        0.00 |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| BatchBenchmarks          | SystemUri_ExtractHostname         | W3 hostname  | ?      | ?          |   304.87 ns | 1.151 ns | 1.076 ns |   304.28 ns |  1.00 |    0.00 | Yes      | 0.1040 |     218 B |        1.00 |
-| BatchBenchmarks          | Ada_ExtractHostname               | W3 hostname  | ?      | ?          |   333.96 ns | 0.172 ns | 0.153 ns |   334.01 ns |  1.10 |    0.00 | No       |      - |         - |        0.00 |
+| BatchBenchmarks          | SystemUri_ExtractHostname         | W3 hostname  | ?      | ?          |   223.44 ns | 0.439 ns | 0.389 ns |   223.55 ns |  1.00 |    0.00 | Yes      | 0.1023 |     214 B |        1.00 |
+| BatchBenchmarks          | Ada_ExtractHostname               | W3 hostname  | ?      | ?          |   333.09 ns | 0.239 ns | 0.224 ns |   333.02 ns |  1.49 |    0.00 | No       |      - |         - |        0.00 |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| BatchBenchmarks          | SystemUri_Validate                | W3 validate  | ?      | ?          |   116.81 ns | 0.161 ns | 0.150 ns |   116.79 ns |  1.00 |    0.00 | Yes      | 0.0435 |      91 B |        1.00 |
-| BatchBenchmarks          | Ada_Validate                      | W3 validate  | ?      | ?          |   167.83 ns | 0.116 ns | 0.097 ns |   167.84 ns |  1.44 |    0.00 | No       |      - |         - |        0.00 |
+| BatchBenchmarks          | SystemUri_Validate                | W3 validate  | ?      | ?          |    97.40 ns | 0.157 ns | 0.139 ns |    97.37 ns |  1.00 |    0.00 | Yes      | 0.0415 |      87 B |        1.00 |
+| BatchBenchmarks          | Ada_Validate                      | W3 validate  | ?      | ?          |   167.51 ns | 0.125 ns | 0.117 ns |   167.50 ns |  1.72 |    0.00 | No       |      - |         - |        0.00 |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| AllocationCostBenchmarks | CanParse                          | W4           | ?      | 100        |   115.81 ns | 0.492 ns | 0.460 ns |   115.64 ns |  1.00 |    0.01 | Yes      |      - |         - |          NA |
-| AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 100        |   298.13 ns | 0.367 ns | 0.306 ns |   298.21 ns |  2.57 |    0.01 | No       |      - |         - |          NA |
-| AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 100        |   326.48 ns | 0.633 ns | 0.529 ns |   326.40 ns |  2.82 |    0.01 | No       |      - |         - |          NA |
-| AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 100        |   330.46 ns | 0.720 ns | 0.674 ns |   330.58 ns |  2.85 |    0.01 | No       |      - |         - |          NA |
-| AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 100        |   340.52 ns | 0.314 ns | 0.294 ns |   340.58 ns |  2.94 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | CanParse                          | W4           | ?      | 100        |   115.52 ns | 0.286 ns | 0.253 ns |   115.46 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+| AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 100        |   297.89 ns | 0.420 ns | 0.393 ns |   297.75 ns |  2.58 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 100        |   326.31 ns | 0.498 ns | 0.466 ns |   326.32 ns |  2.82 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 100        |   329.94 ns | 0.332 ns | 0.277 ns |   329.91 ns |  2.86 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 100        |   338.78 ns | 0.349 ns | 0.309 ns |   338.79 ns |  2.93 |    0.01 | No       |      - |         - |          NA |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| AllocationCostBenchmarks | CanParse                          | W4           | ?      | 10000      |   112.09 ns | 0.310 ns | 0.290 ns |   112.08 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
-| AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 10000      |   305.41 ns | 0.135 ns | 0.120 ns |   305.43 ns |  2.72 |    0.01 | No       |      - |         - |          NA |
-| AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 10000      |   331.84 ns | 0.267 ns | 0.250 ns |   331.91 ns |  2.96 |    0.01 | No       |      - |         - |          NA |
-| AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 10000      |   335.96 ns | 0.364 ns | 0.340 ns |   335.85 ns |  3.00 |    0.01 | No       |      - |         - |          NA |
-| AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 10000      |   346.55 ns | 0.220 ns | 0.195 ns |   346.60 ns |  3.09 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | CanParse                          | W4           | ?      | 10000      |   112.70 ns | 0.567 ns | 0.531 ns |   112.60 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+| AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 10000      |   304.23 ns | 0.192 ns | 0.171 ns |   304.28 ns |  2.70 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 10000      |   330.71 ns | 0.406 ns | 0.380 ns |   330.74 ns |  2.93 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 10000      |   333.94 ns | 0.145 ns | 0.113 ns |   333.94 ns |  2.96 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 10000      |   345.64 ns | 0.214 ns | 0.167 ns |   345.68 ns |  3.07 |    0.01 | No       |      - |         - |          NA |
 |                          |                                   |              |        |            |             |          |          |             |       |         |          |        |           |             |
-| AllocationCostBenchmarks | CanParse                          | W4           | ?      | 200000     |   111.85 ns | 0.453 ns | 0.424 ns |   111.73 ns |  1.00 |    0.01 | Yes      |      - |         - |          NA |
-| AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 200000     |   306.74 ns | 0.280 ns | 0.248 ns |   306.70 ns |  2.74 |    0.01 | No       |      - |         - |          NA |
-| AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 200000     |   332.72 ns | 0.313 ns | 0.293 ns |   332.61 ns |  2.97 |    0.01 | No       |      - |         - |          NA |
-| AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 200000     |   336.55 ns | 0.197 ns | 0.184 ns |   336.54 ns |  3.01 |    0.01 | No       |      - |         - |          NA |
-| AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 200000     |   348.10 ns | 0.305 ns | 0.285 ns |   348.08 ns |  3.11 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | CanParse                          | W4           | ?      | 200000     |   111.71 ns | 0.229 ns | 0.214 ns |   111.75 ns |  1.00 |    0.00 | Yes      |      - |         - |          NA |
+| AllocationCostBenchmarks | ReuseHandleAndReadHostname        | W4           | ?      | 200000     |   306.38 ns | 0.213 ns | 0.166 ns |   306.42 ns |  2.74 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | ParseAndDispose                   | W4           | ?      | 200000     |   332.36 ns | 0.182 ns | 0.152 ns |   332.42 ns |  2.98 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | ParseAndReadHostname              | W4           | ?      | 200000     |   335.81 ns | 0.276 ns | 0.230 ns |   335.75 ns |  3.01 |    0.01 | No       |      - |         - |          NA |
+| AllocationCostBenchmarks | ParseAndReadFive                  | W4           | ?      | 200000     |   347.32 ns | 0.296 ns | 0.277 ns |   347.30 ns |  3.11 |    0.01 | No       |      - |         - |          NA |
 
