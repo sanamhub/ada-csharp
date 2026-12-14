@@ -152,6 +152,12 @@ jobs:
         with:
           global-json-file: global.json
 
+      # The harness runs on the current .NET (benchmarks/global.json), the library and the tests
+      # on the SDK the repository pins. Both are installed side by side.
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: benchmarks/global.json
+
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: variants-${{ inputs.rid }}
@@ -227,8 +233,11 @@ jobs:
                   (Get-Item "artifacts/native/$env:RID/ada.dll").LastWriteTime = Get-Date
 
                   Remove-Item -Recurse -Force BenchmarkDotNet.Artifacts -ErrorAction SilentlyContinue
-                  $benchArgs = @('--anyCategories') + $categories + @('--exporters', 'json', 'markdown', '--memory')
-                  dotnet run -c Release --project benchmarks/Ada.Url.Benchmarks -- @benchArgs
+                  $benchArgs = @('--anyCategories') + $categories + @('--exporters', 'json', 'markdown', '--memory', '--artifacts', '../BenchmarkDotNet.Artifacts')
+                  # From benchmarks/, so dotnet picks up benchmarks/global.json (.NET 11).
+                  Push-Location benchmarks
+                  dotnet run -c Release --project Ada.Url.Benchmarks -- @benchArgs
+                  Pop-Location
                   if ($LASTEXITCODE -ne 0) { throw "$($variant.Name) round ${round}: benchmark run failed" }
 
                   # BenchmarkDotNet exits 0 when its own validation rejects the run, so a broken

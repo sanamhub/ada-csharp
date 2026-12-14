@@ -77,6 +77,17 @@ jobs:
           --report-trx --report-trx-filename test-results.trx
           --results-directory TestResults
 
+      # The benchmarks target the current .NET and are outside Ada.Url.slnx, which the pinned SDK
+      # builds. Compiled here so a change that breaks them fails the PR, not the next bench run.
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        if: matrix.rid == 'linux-x64'
+        with:
+          global-json-file: benchmarks/global.json
+      - name: build the benchmarks
+        if: matrix.rid == 'linux-x64'
+        working-directory: benchmarks
+        run: dotnet build -c Release Ada.Url.Benchmarks
+
       # AC-1.2: zero conditional compilation in the repository (single TFM, ADR-0001).
       #
       # obj and bin are excluded because this step runs after the build, so everything a

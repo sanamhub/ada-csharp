@@ -10,7 +10,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Benchmarks">
-    <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageVersion Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
   </ItemGroup>
 
   <!-- xunit.v3 4.0.0 runs on Microsoft.Testing.Platform v2, which dropped the VSTest bridge on
