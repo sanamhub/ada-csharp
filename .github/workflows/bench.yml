@@ -70,14 +70,24 @@ jobs:
         with:
           global-json-file: global.json
 
+      # The harness runs on the current .NET (benchmarks/global.json), the library and the tests
+      # on the SDK the repository pins. Both are installed side by side.
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: benchmarks/global.json
+
       # If the native cannot load, every benchmark reports the same suspiciously fast number,
       # because each one returns 0 immediately. Fail here instead, where the reason is obvious.
       - name: check the native loads
         run: dotnet test -c Release --filter-trait "Category=Abi"
 
       - name: run benchmarks
+        # From benchmarks/, so dotnet picks up benchmarks/global.json. Results still land at the
+        # repository root, where the steps below look for them.
+        working-directory: benchmarks
         run: >
-          dotnet run -c Release --project benchmarks/Ada.Url.Benchmarks --
+          dotnet run -c Release --project Ada.Url.Benchmarks --
+          --artifacts ../BenchmarkDotNet.Artifacts
           --filter "${{ inputs.filter || '*' }}"
           --exporters json markdown
           --memory

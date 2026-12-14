@@ -2,6 +2,10 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <!-- Measured on the current .NET, not the library's net10.0 floor: System.Uri improves between
+         releases, and the comparison should be against what a new project gets today.
+         benchmarks/global.json selects the matching SDK. -->
+    <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>Ada.Url.Benchmarks</RootNamespace>
     <IsPackable>false</IsPackable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

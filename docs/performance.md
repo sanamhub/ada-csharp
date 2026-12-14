@@ -7,8 +7,12 @@ neighbours and no frequency guarantee, and your hardware is not this hardware.
 Raw results for every platform are in [`benchmarks/1.0.0/`](benchmarks/1.0.0/). Reproduce with:
 
 ```bash
-dotnet run -c Release --project benchmarks/Ada.Url.Benchmarks
+cd benchmarks
+dotnet run -c Release --project Ada.Url.Benchmarks
 ```
+
+The harness runs on .NET 11 (`benchmarks/global.json`), so `System.Uri` is the version a new
+project gets today. The library itself targets `net10.0`.
 
 Those pages print BenchmarkDotNet's `Ratio` column, which is the inverse of the speedups here:
 `0.47x` there is `2.1x` on this page.
